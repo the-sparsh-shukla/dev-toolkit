@@ -1,75 +1,140 @@
-<div align="center">
+# Dev Toolkit
 
-# 🛠️ Dev Toolkit
+Personal utility scripts and small open-source tools by Sparsh Shukla.
 
-**Personal utility scripts and small open-source tools**
-
-by Sparsh Shukla · Institute of Engineering & Technology
-
-</div>
-
-A growing collection of small utilities, scripts, and learning experiments I build and use while getting better at programming. Each tool lives in its own folder here, kept short, clear, and easy to run.
+A growing collection of small, focused utilities I build and use while learning programming. Tools are grouped by purpose into labelled folders, each one uses only the Python standard library, and each can be run right away — nothing to install.
 
 ---
 
-## ✨ Features
+## What is inside
 
-- Small, focused utilities you can run right away
-- Clean folder structure — one tool per folder
-- Learning experiments alongside practical tools
-- Easy to extend: clone it, add your own script, open a PR
+| Category | Folder | Tools |
+| --- | --- | --- |
+| Data | `tools/data/` | JSON Pretty |
+| Security | `tools/security/` | Password Generator |
+| Files | `tools/files/` | File Organizer |
+| Documentation | `tools/docs/` | Markdown TOC |
+| Examples | `tools/examples/` | Hello example |
 
-## 🧰 What's inside
+---
 
-| Folder | What it does |
-| --- | --- |
-| `tools/` | Small everyday utilities and helpers |
-| `experiments/` | Things I'm trying out as I learn |
-| `scripts/` | One-off scripts for setup and automation |
+## Data tools
 
-More tools will be added over time as I build them.
+### JSON Pretty — `tools/data/json-pretty/`
 
-## 🛠️ Tech Stack
+Pretty-print, validate, or minify JSON from a file or stdin. Supports sortable keys, configurable indent, and a `--check` mode for scripts.
 
-- Python
-- Java
-- Shell / Bash
-- Git & GitHub
+```bash
+python3 tools/data/json-pretty/json_pretty.py data.json --sort-keys
+```
 
-## 🚀 Getting Started
+Details: [tools/data/json-pretty/README.md](tools/data/json-pretty/README.md)
+
+---
+
+## Security tools
+
+### Password Generator — `tools/security/password-generator/`
+
+Generate strong random passwords using Python's cryptographically secure random module. Adjustable length and count, with options to drop symbols, digits, or ambiguous characters. Every password includes at least one character from each enabled group.
+
+```bash
+python3 tools/security/password-generator/password_generator.py --length 20 --count 3
+```
+
+Details: [tools/security/password-generator/README.md](tools/security/password-generator/README.md)
+
+---
+
+## File tools
+
+### File Organizer — `tools/files/file-organizer/`
+
+Sort a messy folder into Images, Documents, Audio, Video, Archives, Code, and Others. Close names never overwrite existing files, and `--dry-run` previews every move before anything happens.
+
+```bash
+python3 tools/files/file-organizer/organize_files.py ~/Downloads --dry-run
+```
+
+Details: [tools/files/file-organizer/README.md](tools/files/file-organizer/README.md)
+
+---
+
+## Documentation tools
+
+### Markdown TOC — `tools/docs/markdown-toc/`
+
+Build a table of contents from Markdown headings with GitHub-style anchor links. Can also update a TOC in place between its markers, and correctly ignores headings inside code blocks.
+
+```bash
+python3 tools/docs/markdown-toc/markdown_toc.py README.md
+```
+
+Details: [tools/docs/markdown-toc/README.md](tools/docs/markdown-toc/README.md)
+
+---
+
+## Examples
+
+### Hello — `tools/examples/hello.py`
+
+A tiny starter script that prints a greeting from the Dev Toolkit.
+
+```bash
+python3 tools/examples/hello.py
+```
+
+---
+
+## Getting started
 
 ```bash
 git clone https://github.com/the-sparsh-shukla/dev-toolkit.git
 cd dev-toolkit
 ```
 
-Then pick a folder below and follow its README:
+Then pick a category folder above, open that tool's README, and run it.
+
+## Running the tests
+
+Every tool is covered by one shared test suite (standard library only):
 
 ```bash
-cd tools/<tool-name>
-# run it with python3 / java / bash, as that tool's README says
+python3 -m unittest discover -s tests -v
 ```
 
-## 📁 Project Structure
+## Project structure
 
 ```
 dev-toolkit/
-├── tools/          # practical utilities
-├── experiments/    # learning experiments
-├── scripts/        # setup & automation scripts
-├── .editorconfig
-├── .gitignore
-└── README.md
+|-- tools/
+|   |-- data/            # data-format utilities
+|   |   `-- json-pretty/
+|   |-- security/        # password and access helpers
+|   |   `-- password-generator/
+|   |-- files/           # folder and file helpers
+|   |   `-- file-organizer/
+|   |-- docs/            # documentation helpers
+|   |   `-- markdown-toc/
+|   `-- examples/        # small starter examples
+|       `-- hello.py
+|-- tests/               # tests for every tool
+|-- .editorconfig
+|-- .gitignore
+|-- LICENSE
+`-- README.md
 ```
 
-## 🤝 Contributing
+## Contributing
 
-Found a bug or have a useful utility to add? Fork this repo, create a small branch for your change, and open a PR — keep it focused and clearly described.
+Found a bug, or have a useful small utility to add? Fork the repo, create a small branch with a focused change — pick the right category folder (or ask for a new one), add a README for the tool, and include a test if you can. Then open a PR describing what it does.
 
-## 📬 Connect
+## Connect
 
 - GitHub: [@the-sparsh-shukla](https://github.com/the-sparsh-shukla)
 - LeetCode: [@sparsh-shukla](https://leetcode.com/u/sparsh-shukla/)
 - LinkedIn: [Sparsh Shukla](https://linkedin.com/in/sparsh-shukla)
 
----
+## License
+
+MIT — see [LICENSE](LICENSE).
