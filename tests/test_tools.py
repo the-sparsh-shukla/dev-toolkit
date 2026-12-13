@@ -1,0 +1,141 @@
+"""Smoke tests for the dev-toolkit tools. Run with: python3 -m unittest discover -s tests"""
+
+from __future__ import annotations
+
+import importlib.util
+import json
+import string
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def load_module(name: str, path: Path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+json_pretty = load_module("json_pretty", ROOT / "tools" / "data" / "json-pretty" / "json_pretty.py")
+password_generator = load_module(
+    "password_generator", ROOT / "tools" / "security" / "password-generator" / "password_generator.py"
+)
+organize_files = load_module(
+    "organize_files", ROOT / "tools" / "files" / "file-organizer" / "organize_files.py"
+)
+markdown_toc = load_module("markdown_toc", ROOT / "tools" / "docs" / "markdown-toc" / "markdown_toc.py")
+
+
+class JsonPrettyTest(unittest.TestCase):
+    def test_pretty_prints_with_indent(self):
+        result = json_pretty.format_json('{"a": 1}', indent=2)
+        self.assertEqual(result, '{\n  "a": 1\n}')
+
+    def test_minify_and_sort_keys(self):
+        result = json_pretty.format_json('{"b": 2, "a": 1}', minify=True, sort_keys=True)
+        self.assertEqual(result, '{"a":1,"b":2}')
+
+    def test_invalid_json_raises(self):
+        with self.assertRaises(json.JSONDecodeError):
+            json_pretty.format_json("{not json")
+
+
+class PasswordGeneratorTest(unittest.TestCase):
+    def test_length_and_groups(self):
+        for _ in range(20):
+            pwd = password_generator.generate_password(24)
+            self.assertEqual(len(pwd), 24)
+            self.assertTrue(any(c in string.ascii_lowercase for c in pwd))
+            self.assertTrue(any(c in string.ascii_uppercase for c in pwd))
+            self.assertTrue(any(c in string.digits for c in pwd))
+            self.assertTrue(any(c in string.punctuation for c in pwd))
+
+    def test_no_ambiguous(self):
+        pwd = password_generator.generate_password(32, exclude_ambiguous=True)
+        self.assertTrue(set(pwd).isdisjoint(set("l1IO0")))
+
+    def test_no_symbols_or_digits(self):
+        pwd = password_generator.generate_password(20, use_symbols=False, use_digits=False)
+        self.assertTrue(pwd.isalpha())
+
+    def test_too_short_raises(self):
+        with self.assertRaises(ValueError):
+            password_generator.generate_password(2)
+
+
+class FileOrganizerTest(unittest.TestCase):
+    def test_categorize(self):
+        self.assertEqual(organize_files.categorize(Path("photo.JPG")), "Images")
+        self.assertEqual(organize_files.categorize(Path("notes.md")), "Documents")
+        self.assertEqual(organize_files.categorize(Path("song.mp3")), "Audio")
+        self.assertEqual(organize_files.categorize(Path("backup.zip")), "Archives")
+        self.assertEqual(organize_files.categorize(Path("mystery.xyz")), "Others")
+
+    def test_dry_run_moves_nothing_and_real_run_moves(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            (folder / "a.txt").write_text("hello", encoding="utf-8")
+            (folder / "b.png").write_text("fake image", encoding="utf-8")
+
+            planned = organize_files.organize(folder, dry_run=True)
+            self.assertEqual(len(planned), 2)
+            self.assertTrue((folder / "a.txt").exists())
+            self.assertFalse((folder / "Documents").exists())
+
+            organize_files.organize(folder)
+            self.assertTrue((folder / "Documents" / "a.txt").exists())
+            self.assertTrue((folder / "Images" / "b.png").exists())
+
+    def test_no_overwrite_on_collision(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            (folder / "Documents").mkdir()
+            (folder / "Documents" / "a.txt").write_text("old", encoding="utf-8")
+            (folder / "a.txt").write_text("new", encoding="utf-8")
+            organize_files.organize(folder)
+            self.assertEqual((folder / "Documents" / "a.txt").read_text(encoding="utf-8"), "old")
+            self.assertTrue((folder / "Documents" / "a_1.txt").exists())
+
+
+class MarkdownTocTest(unittest.TestCase):
+    SAMPLE = "# Title\n\n## Getting Started\n\ntext\n\n## Usage\n\n### Options\n\n## Usage\n"
+
+    def test_slugify_github_style(self):
+        self.assertEqual(markdown_toc.slugify("Hello, World!"), "hello-world")
+        self.assertEqual(markdown_toc.slugify("snake_case Things"), "snake_case-things")
+
+    def test_build_toc_nesting_and_duplicates(self):
+        toc = markdown_toc.build_toc(self.SAMPLE)
+        self.assertIn("- [Title](#title)", toc)
+        self.assertIn("- [Getting Started](#getting-started)", toc)
+        self.assertIn("  - [Options](#options)", toc)
+        self.assertIn("- [Usage](#usage-1)", toc)
+
+    def test_max_depth(self):
+        toc = markdown_toc.build_toc(self.SAMPLE, max_depth=2)
+        self.assertNotIn("Options", toc)
+
+    def test_headings_in_code_fences_ignored(self):
+        markdown = "# Real\n\n```\n# Not a heading\n```\n"
+        toc = markdown_toc.build_toc(markdown)
+        self.assertIn("#real", toc)
+        self.assertNotIn("not-a-heading", toc)
+
+    def test_insert_replaces_between_markers(self):
+        text = "# T\n\n" + markdown_toc.TOC_START + "\nstale\n" + markdown_toc.TOC_END + "\n"
+        updated = markdown_toc.insert_toc(text, "- [T](#t)")
+        self.assertIn("- [T](#t)", updated)
+        self.assertNotIn("stale", updated)
+
+    def test_insert_without_markers_raises(self):
+        with self.assertRaises(ValueError):
+            markdown_toc.insert_toc("# T\n", "- [T](#t)")
+
+
+if __name__ == "__main__":
+    unittest.main()
