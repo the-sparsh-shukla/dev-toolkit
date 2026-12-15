@@ -39,6 +39,7 @@ hash_checker = load_module("hash_checker", ROOT / "tools/security/hash-checker/h
 json_diff = load_module("json_diff", ROOT / "tools/data/json-diff/json_diff.py")
 base64_tool = load_module("base64_tool", ROOT / "tools/data/base64-tool/base64_tool.py")
 csv_to_json = load_module("csv_to_json", ROOT / "tools/data/csv-to-json/csv_to_json.py")
+uuid_generator = load_module("uuid_generator", ROOT / "tools" / "security" / "uuid-generator" / "uuid_generator.py")
 jwt_decoder = load_module("jwt_decoder", ROOT / "tools" / "data" / "jwt-decoder" / "jwt_decoder.py")
 base_converter = load_module("base_converter", ROOT / "tools" / "data" / "number-base-converter" / "base_converter.py")
 color_converter = load_module("color_converter", ROOT / "tools" / "data" / "color-converter" / "color_converter.py")
@@ -415,6 +416,23 @@ class JwtDecoderTest(unittest.TestCase):
     def test_rejects_malformed_tokens(self):
         with self.assertRaises(ValueError): jwt_decoder.decode_jwt("only.two")
         with self.assertRaises(ValueError): jwt_decoder.decode_jwt("")
+
+
+class UuidGeneratorTest(unittest.TestCase):
+    def test_generates_requested_count_uniquely(self):
+        values = uuid_generator.generate_uuids(5, 4)
+        self.assertEqual(len(values), 5)
+        self.assertEqual(len(set(values)), 5)
+
+    def test_version_and_validation(self):
+        value = uuid_generator.generate_uuid(4)
+        self.assertEqual(value[14], "4")
+        self.assertTrue(uuid_generator.is_valid_uuid(value))
+        self.assertFalse(uuid_generator.is_valid_uuid("not-a-uuid"))
+
+    def test_invalid_options_raise(self):
+        with self.assertRaises(ValueError): uuid_generator.generate_uuid(9)
+        with self.assertRaises(ValueError): uuid_generator.generate_uuids(0, 4)
 
 
 if __name__ == "__main__":
