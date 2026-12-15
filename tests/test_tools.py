@@ -29,6 +29,7 @@ organize_files = load_module(
     "organize_files", ROOT / "tools" / "files" / "file-organizer" / "organize_files.py"
 )
 markdown_toc = load_module("markdown_toc", ROOT / "tools" / "docs" / "markdown-toc" / "markdown_toc.py")
+csv_to_json = load_module("csv_to_json", ROOT / "tools/data/csv-to-json/csv_to_json.py")
 
 
 class JsonPrettyTest(unittest.TestCase):
@@ -136,6 +137,24 @@ class MarkdownTocTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             markdown_toc.insert_toc("# T\n", "- [T](#t)")
 
+
+
+class CsvToJsonTest(unittest.TestCase):
+    def test_converts_rows_and_infers_types(self):
+        out = csv_to_json.convert_csv("name,age,active\nAsha,21,true\nRavi,22,false\n")
+        self.assertEqual(json.loads(out), [{"name": "Asha", "age": 21, "active": True}, {"name": "Ravi", "age": 22, "active": False}])
+
+    def test_no_infer_keeps_strings(self):
+        out = csv_to_json.convert_csv("age\n21\n", infer_types=False)
+        self.assertEqual(json.loads(out), [{"age": "21"}])
+
+    def test_quoted_commas_and_floats(self):
+        out = csv_to_json.convert_csv('note,score\n"hello, world",3.5\n')
+        self.assertEqual(json.loads(out), [{"note": "hello, world", "score": 3.5}])
+
+    def test_empty_input_raises(self):
+        with self.assertRaises(ValueError):
+            csv_to_json.convert_csv("")
 
 if __name__ == "__main__":
     unittest.main()

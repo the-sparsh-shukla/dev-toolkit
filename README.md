@@ -10,7 +10,7 @@ A growing collection of small, focused utilities I build and use while learning 
 
 | Category | Folder | Tools |
 | --- | --- | --- |
-| Data | `tools/data/` | JSON Pretty |
+| Data | `tools/data/` | JSON Pretty, CSV to JSON |
 | Security | `tools/security/` | Password Generator |
 | Files | `tools/files/` | File Organizer |
 | Documentation | `tools/docs/` | Markdown TOC |
@@ -29,6 +29,16 @@ python3 tools/data/json-pretty/json_pretty.py data.json --sort-keys
 ```
 
 Details: [tools/data/json-pretty/README.md](tools/data/json-pretty/README.md)
+
+### CSV to JSON — `tools/data/csv-to-json/`
+
+Convert a CSV file into a JSON array of objects, with optional inference of numbers and booleans. Reads from a file or stdin and can write straight to an output file.
+
+```bash
+python3 tools/data/csv-to-json/csv_to_json.py people.csv --indent 2
+```
+
+Details: [tools/data/csv-to-json/README.md](tools/data/csv-to-json/README.md)
 
 ---
 
@@ -109,6 +119,7 @@ python3 -m unittest discover -s tests -v
 dev-toolkit/
 |-- tools/
 |   |-- data/            # data-format utilities
+|   |   |-- csv-to-json/
 |   |   `-- json-pretty/
 |   |-- security/        # password and access helpers
 |   |   `-- password-generator/
