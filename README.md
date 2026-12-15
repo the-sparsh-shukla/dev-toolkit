@@ -11,7 +11,7 @@ A growing collection of small, focused utilities I build and use while learning 
 | Category | Folder | Tools |
 | --- | --- | --- |
 | Data | `tools/data/` | JSON Pretty, CSV to JSON, Base64 Tool, JSON Diff, JSON to CSV, Color Converter, Number Base Converter, JWT Decoder |
-| Security | `tools/security/` | Password Generator, Hash Checker, Password Strength Checker |
+| Security | `tools/security/` | Password Generator, Hash Checker, Password Strength Checker, UUID Generator |
 | Files | `tools/files/` | File Organizer, Duplicate Finder, Bulk Rename |
 | Documentation | `tools/docs/` | Markdown TOC, Word Counter, Markdown Link Checker |
 | Text | `tools/text/` | Case Converter |
@@ -134,6 +134,16 @@ python3 tools/security/password-strength/password_strength.py --stdin
 ```
 
 Details: [tools/security/password-strength/README.md](tools/security/password-strength/README.md)
+
+### UUID Generator — `tools/security/uuid-generator/`
+
+Generate random version 4 or time-based version 1 UUIDs, singly or in a batch, straight from the standard library.
+
+```bash
+python3 tools/security/uuid-generator/uuid_generator.py --count 3
+```
+
+Details: [tools/security/uuid-generator/README.md](tools/security/uuid-generator/README.md)
 
 ---
 
@@ -265,6 +275,7 @@ dev-toolkit/
 |   |-- security/        # password and access helpers
 |   |   |-- hash-checker/
 |   |   |-- password-generator/
+|   |   |-- uuid-generator/
 |   |   `-- password-strength/
 |   |-- files/           # folder and file helpers
 |   |   |-- bulk-rename/
