@@ -11,7 +11,7 @@ A growing collection of small, focused utilities I build and use while learning 
 | Category | Folder | Tools |
 | --- | --- | --- |
 | Data | `tools/data/` | JSON Pretty, CSV to JSON, Base64 Tool, JSON Diff |
-| Security | `tools/security/` | Password Generator, Hash Checker |
+| Security | `tools/security/` | Password Generator, Hash Checker, Password Strength Checker |
 | Files | `tools/files/` | File Organizer |
 | Documentation | `tools/docs/` | Markdown TOC |
 | Examples | `tools/examples/` | Hello example |
@@ -84,6 +84,16 @@ python3 tools/security/hash-checker/hash_checker.py file.iso --check <expected-h
 
 Details: [tools/security/hash-checker/README.md](tools/security/hash-checker/README.md)
 
+### Password Strength Checker — `tools/security/password-strength/`
+
+Estimate a password's entropy and strength locally, see which character classes it uses, and get warned if it is a well-known common password.
+
+```bash
+python3 tools/security/password-strength/password_strength.py --stdin
+```
+
+Details: [tools/security/password-strength/README.md](tools/security/password-strength/README.md)
+
 ---
 
 ## File tools
@@ -155,6 +165,7 @@ dev-toolkit/
 |   |   `-- json-pretty/
 |   |-- security/        # password and access helpers
 |   |   |-- hash-checker/
+|   |   |-- password-strength/
 |   |   `-- password-generator/
 |   |-- files/           # folder and file helpers
 |   |   `-- file-organizer/

@@ -29,6 +29,7 @@ organize_files = load_module(
     "organize_files", ROOT / "tools" / "files" / "file-organizer" / "organize_files.py"
 )
 markdown_toc = load_module("markdown_toc", ROOT / "tools" / "docs" / "markdown-toc" / "markdown_toc.py")
+password_strength = load_module("password_strength", ROOT / "tools/security/password-strength/password_strength.py")
 hash_checker = load_module("hash_checker", ROOT / "tools/security/hash-checker/hash_checker.py")
 json_diff = load_module("json_diff", ROOT / "tools/data/json-diff/json_diff.py")
 base64_tool = load_module("base64_tool", ROOT / "tools/data/base64-tool/base64_tool.py")
@@ -212,6 +213,27 @@ class HashCheckerTest(unittest.TestCase):
         self.assertEqual(len(hash_checker.hash_bytes(b"x", "sha512")), 128)
         with self.assertRaises(ValueError):
             hash_checker.hash_bytes(b"x", "not-an-algo")
+
+
+class PasswordStrengthTest(unittest.TestCase):
+    def test_entropy_grows_with_length_and_mix(self):
+        short = password_strength.estimate_entropy_bits("abc")
+        mixed = password_strength.estimate_entropy_bits("aB3!xY9zQw")
+        self.assertLess(short, mixed)
+        self.assertEqual(password_strength.estimate_entropy_bits(""), 0.0)
+
+    def test_labels(self):
+        self.assertEqual(password_strength.strength_label(0), "empty")
+        self.assertEqual(password_strength.strength_label(20), "very weak")
+        self.assertEqual(password_strength.strength_label(45), "fair")
+        self.assertEqual(password_strength.strength_label(100), "excellent")
+
+    def test_common_password_flagged(self):
+        info = password_strength.analyze("Password123")
+        self.assertTrue(info["is_common"])
+        strong = password_strength.analyze("Tr7!kQ9zmX2wLpV4")
+        self.assertFalse(strong["is_common"])
+        self.assertTrue(strong["has_lower"] and strong["has_upper"] and strong["has_digit"] and strong["has_symbol"])
 
 if __name__ == "__main__":
     unittest.main()
