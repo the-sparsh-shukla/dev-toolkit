@@ -12,7 +12,7 @@ A growing collection of small, focused utilities I build and use while learning 
 | --- | --- | --- |
 | Data | `tools/data/` | JSON Pretty, CSV to JSON, Base64 Tool, JSON Diff |
 | Security | `tools/security/` | Password Generator, Hash Checker, Password Strength Checker |
-| Files | `tools/files/` | File Organizer, Duplicate Finder |
+| Files | `tools/files/` | File Organizer, Duplicate Finder, Bulk Rename |
 | Documentation | `tools/docs/` | Markdown TOC |
 | Examples | `tools/examples/` | Hello example |
 
@@ -118,6 +118,16 @@ python3 tools/files/duplicate-finder/duplicate_finder.py ~/Pictures
 
 Details: [tools/files/duplicate-finder/README.md](tools/files/duplicate-finder/README.md)
 
+### Bulk Rename — `tools/files/bulk-rename/`
+
+Rename many files at once with text replacement, prefixes/suffixes, and sequence numbers. Dry-run by default, and it never overwrites an existing file.
+
+```bash
+python3 tools/files/bulk-rename/bulk_rename.py ~/photos --prefix "2026-" --index --ext .jpg
+```
+
+Details: [tools/files/bulk-rename/README.md](tools/files/bulk-rename/README.md)
+
 ---
 
 ## Documentation tools
@@ -179,6 +189,7 @@ dev-toolkit/
 |   |   `-- password-generator/
 |   |-- files/           # folder and file helpers
 |   |   |-- duplicate-finder/
+|   |   |-- bulk-rename/
 |   |   `-- file-organizer/
 |   |-- docs/            # documentation helpers
 |   |   `-- markdown-toc/

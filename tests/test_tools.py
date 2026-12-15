@@ -29,6 +29,7 @@ organize_files = load_module(
     "organize_files", ROOT / "tools" / "files" / "file-organizer" / "organize_files.py"
 )
 markdown_toc = load_module("markdown_toc", ROOT / "tools" / "docs" / "markdown-toc" / "markdown_toc.py")
+bulk_rename = load_module("bulk_rename", ROOT / "tools/files/bulk-rename/bulk_rename.py")
 duplicate_finder = load_module("duplicate_finder", ROOT / "tools/files/duplicate-finder/duplicate_finder.py")
 password_strength = load_module("password_strength", ROOT / "tools/security/password-strength/password_strength.py")
 hash_checker = load_module("hash_checker", ROOT / "tools/security/hash-checker/hash_checker.py")
@@ -257,6 +258,31 @@ class DuplicateFinderTest(unittest.TestCase):
             (folder / "a.txt").write_text("x", encoding="utf-8")
             (folder / "b.txt").write_text("x", encoding="utf-8")
             self.assertEqual(duplicate_finder.find_duplicates(folder, min_size=2), {})
+
+
+class BulkRenameTest(unittest.TestCase):
+    def _folder(self, tmp):
+        folder = Path(tmp)
+        (folder / "IMG_1.jpg").write_text("a", encoding="utf-8")
+        (folder / "IMG_2.jpg").write_text("b", encoding="utf-8")
+        (folder / "notes.txt").write_text("c", encoding="utf-8")
+        return folder
+
+    def test_plan_replace_prefix_and_index(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = self._folder(tmp)
+            moves = bulk_rename.plan_renames(folder, find="IMG_", replace="photo_", prefix="2026-", add_index=True, extensions={".jpg"})
+            self.assertEqual([d.name for _, d in moves], ["2026-photo_1_1.jpg", "2026-photo_2_2.jpg"])
+
+    def test_apply_and_no_overwrite(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = self._folder(tmp)
+            (folder / "photo_1.jpg").write_text("old", encoding="utf-8")
+            moves = bulk_rename.plan_renames(folder, find="IMG_", replace="photo_", extensions={".jpg"})
+            done, skipped = bulk_rename.apply_renames(moves)
+            self.assertEqual(len(skipped), 1)
+            self.assertEqual((folder / "photo_1.jpg").read_text(encoding="utf-8"), "old")
+            self.assertTrue((folder / "photo_2.jpg").exists())
 
 if __name__ == "__main__":
     unittest.main()
