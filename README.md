@@ -13,7 +13,7 @@ A growing collection of small, focused utilities I build and use while learning 
 | Data | `tools/data/` | JSON Pretty, CSV to JSON, Base64 Tool, JSON Diff, JSON to CSV, Color Converter, Number Base Converter, JWT Decoder |
 | Security | `tools/security/` | Password Generator, Hash Checker, Password Strength Checker, UUID Generator |
 | Files | `tools/files/` | File Organizer, Duplicate Finder, Bulk Rename, Folder Size Reporter, Extension Stats, Text Search |
-| Documentation | `tools/docs/` | Markdown TOC, Word Counter, Markdown Link Checker, Text Diff |
+| Documentation | `tools/docs/` | Markdown TOC, Word Counter, Markdown Link Checker, Text Diff, HTML to Text |
 | Text | `tools/text/` | Case Converter |
 | Examples | `tools/examples/` | Hello example |
 
@@ -253,6 +253,16 @@ python3 tools/docs/text-diff/text_diff.py draft_v1.txt draft_v2.txt
 
 Details: [tools/docs/text-diff/README.md](tools/docs/text-diff/README.md)
 
+### HTML to Text — `tools/docs/html-to-text/`
+
+Convert saved HTML to clean plain text with tags stripped, scripts and styles dropped, and entities decoded.
+
+```bash
+python3 tools/docs/html-to-text/html_to_text.py page.html
+```
+
+Details: [tools/docs/html-to-text/README.md](tools/docs/html-to-text/README.md)
+
 ---
 
 ## Text tools
@@ -328,6 +338,7 @@ dev-toolkit/
 |   |   |-- markdown-link-checker/
 |   |   |-- markdown-toc/
 |   |   |-- text-diff/
+|   |   |-- html-to-text/
 |   |   `-- word-counter/
 |   |-- text/            # text utilities
 |   |   `-- case-converter/

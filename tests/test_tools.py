@@ -39,6 +39,7 @@ hash_checker = load_module("hash_checker", ROOT / "tools/security/hash-checker/h
 json_diff = load_module("json_diff", ROOT / "tools/data/json-diff/json_diff.py")
 base64_tool = load_module("base64_tool", ROOT / "tools/data/base64-tool/base64_tool.py")
 csv_to_json = load_module("csv_to_json", ROOT / "tools/data/csv-to-json/csv_to_json.py")
+html_to_text = load_module("html_to_text", ROOT / "tools" / "docs" / "html-to-text" / "html_to_text.py")
 text_diff = load_module("text_diff", ROOT / "tools" / "docs" / "text-diff" / "text_diff.py")
 text_search = load_module("text_search", ROOT / "tools" / "files" / "text-search" / "text_search.py")
 extension_stats = load_module("extension_stats", ROOT / "tools" / "files" / "extension-stats" / "extension_stats.py")
@@ -506,6 +507,18 @@ class TextDiffTest(unittest.TestCase):
     def test_identical_has_no_diff(self):
         self.assertEqual(text_diff.diff_text("same\n", "same\n"), "")
         self.assertEqual(text_diff.diff_stats("same\n", "same\n"), {"added": 0, "removed": 0, "unchanged": 1})
+
+
+class HtmlToTextTest(unittest.TestCase):
+    def test_strips_tags_and_scripts(self):
+        source = "<html><head><style>x{}</style></head><body><h1>Title</h1><p>Hello &amp; welcome</p><script>bad()</script><p>Second line</p></body></html>"
+        out = html_to_text.html_to_text(source)
+        self.assertIn("Title", out); self.assertIn("Hello & welcome", out); self.assertIn("Second line", out)
+        self.assertNotIn("bad()", out); self.assertNotIn("<p>", out)
+
+    def test_empty_input(self):
+        self.assertEqual(html_to_text.html_to_text(""), "")
+        self.assertEqual(html_to_text.html_to_text("<p>  </p>"), "")
 
 
 if __name__ == "__main__":
