@@ -29,6 +29,7 @@ organize_files = load_module(
     "organize_files", ROOT / "tools" / "files" / "file-organizer" / "organize_files.py"
 )
 markdown_toc = load_module("markdown_toc", ROOT / "tools" / "docs" / "markdown-toc" / "markdown_toc.py")
+hash_checker = load_module("hash_checker", ROOT / "tools/security/hash-checker/hash_checker.py")
 json_diff = load_module("json_diff", ROOT / "tools/data/json-diff/json_diff.py")
 base64_tool = load_module("base64_tool", ROOT / "tools/data/base64-tool/base64_tool.py")
 csv_to_json = load_module("csv_to_json", ROOT / "tools/data/csv-to-json/csv_to_json.py")
@@ -191,6 +192,26 @@ class JsonDiffTest(unittest.TestCase):
         lines = json_diff.diff_values({"a": {"b": [1, 2]}}, {"a": {"b": [1, 3, 4]}})
         self.assertIn('~ $.a.b[1]: 2 -> 3', lines)
         self.assertIn('+ $.a.b[2]: 4', lines)
+
+
+class HashCheckerTest(unittest.TestCase):
+    def test_hash_bytes_known_value(self):
+        self.assertEqual(hash_checker.hash_bytes(b"hello"), "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824")
+
+    def test_hash_file_and_verify(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "data.txt"
+            target.write_bytes(b"toolkit")
+            digest = hash_checker.hash_file(target)
+            self.assertEqual(digest, hash_checker.hash_bytes(b"toolkit"))
+            self.assertTrue(hash_checker.verify_file(target, digest.upper()))
+            self.assertFalse(hash_checker.verify_file(target, "0" * 64))
+
+    def test_other_algorithms_and_invalid(self):
+        self.assertEqual(len(hash_checker.hash_bytes(b"x", "md5")), 32)
+        self.assertEqual(len(hash_checker.hash_bytes(b"x", "sha512")), 128)
+        with self.assertRaises(ValueError):
+            hash_checker.hash_bytes(b"x", "not-an-algo")
 
 if __name__ == "__main__":
     unittest.main()
