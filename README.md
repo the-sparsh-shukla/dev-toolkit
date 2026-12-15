@@ -10,7 +10,7 @@ A growing collection of small, focused utilities I build and use while learning 
 
 | Category | Folder | Tools |
 | --- | --- | --- |
-| Data | `tools/data/` | JSON Pretty, CSV to JSON, Base64 Tool, JSON Diff, JSON to CSV, Color Converter, Number Base Converter |
+| Data | `tools/data/` | JSON Pretty, CSV to JSON, Base64 Tool, JSON Diff, JSON to CSV, Color Converter, Number Base Converter, JWT Decoder |
 | Security | `tools/security/` | Password Generator, Hash Checker, Password Strength Checker |
 | Files | `tools/files/` | File Organizer, Duplicate Finder, Bulk Rename |
 | Documentation | `tools/docs/` | Markdown TOC, Word Counter, Markdown Link Checker |
@@ -90,6 +90,16 @@ python3 tools/data/number-base-converter/base_converter.py 255 --to-base 16
 ```
 
 Details: [tools/data/number-base-converter/README.md](tools/data/number-base-converter/README.md)
+
+### JWT Decoder — `tools/data/jwt-decoder/`
+
+Decode a token's header and payload for inspection, with base64url padding handled for you. The signature is shown but never verified.
+
+```bash
+python3 tools/data/jwt-decoder/jwt_decoder.py <token>
+```
+
+Details: [tools/data/jwt-decoder/README.md](tools/data/jwt-decoder/README.md)
 
 ---
 
@@ -250,6 +260,7 @@ dev-toolkit/
 |   |   |-- json-to-csv/
 |   |   |-- color-converter/
 |   |   |-- number-base-converter/
+|   |   |-- jwt-decoder/
 |   |   `-- json-pretty/
 |   |-- security/        # password and access helpers
 |   |   |-- hash-checker/

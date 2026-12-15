@@ -39,6 +39,7 @@ hash_checker = load_module("hash_checker", ROOT / "tools/security/hash-checker/h
 json_diff = load_module("json_diff", ROOT / "tools/data/json-diff/json_diff.py")
 base64_tool = load_module("base64_tool", ROOT / "tools/data/base64-tool/base64_tool.py")
 csv_to_json = load_module("csv_to_json", ROOT / "tools/data/csv-to-json/csv_to_json.py")
+jwt_decoder = load_module("jwt_decoder", ROOT / "tools" / "data" / "jwt-decoder" / "jwt_decoder.py")
 base_converter = load_module("base_converter", ROOT / "tools" / "data" / "number-base-converter" / "base_converter.py")
 color_converter = load_module("color_converter", ROOT / "tools" / "data" / "color-converter" / "color_converter.py")
 json_to_csv = load_module("json_to_csv", ROOT / "tools" / "data" / "json-to-csv" / "json_to_csv.py")
@@ -394,6 +395,26 @@ class BaseConverterTest(unittest.TestCase):
         with self.assertRaises(ValueError): base_converter.convert_base("12", 2, 10)
         with self.assertRaises(ValueError): base_converter.convert_base("10", 1, 10)
         with self.assertRaises(ValueError): base_converter.convert_base("", 10, 16)
+
+
+class JwtDecoderTest(unittest.TestCase):
+    def _token(self, header, payload):
+        import base64 as _b64, json as _json
+        def seg(obj):
+            raw = _json.dumps(obj, separators=(",", ":")).encode()
+            return _b64.urlsafe_b64encode(raw).rstrip(b"=").decode()
+        return f"{seg(header)}.{seg(payload)}.sig123"
+
+    def test_decodes_header_and_payload(self):
+        token = self._token({"alg": "HS256", "typ": "JWT"}, {"sub": "42", "admin": True})
+        out = jwt_decoder.decode_jwt(token)
+        self.assertEqual(out["header"]["alg"], "HS256")
+        self.assertEqual(out["payload"], {"sub": "42", "admin": True})
+        self.assertEqual(out["signature"], "sig123")
+
+    def test_rejects_malformed_tokens(self):
+        with self.assertRaises(ValueError): jwt_decoder.decode_jwt("only.two")
+        with self.assertRaises(ValueError): jwt_decoder.decode_jwt("")
 
 
 if __name__ == "__main__":
