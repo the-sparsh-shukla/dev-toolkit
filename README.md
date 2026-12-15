@@ -163,6 +163,10 @@ python3 tools/docs/markdown-link-checker/markdown_link_checker.py README.md
 
 Details: [tools/docs/markdown-link-checker/README.md](tools/docs/markdown-link-checker/README.md)
 
+---
+
+## Text tools
+
 ### Case Converter — `tools/text/case-converter/`
 
 Convert names between snake_case, kebab-case, camelCase, PascalCase, and more, parsing any of those styles as input.
