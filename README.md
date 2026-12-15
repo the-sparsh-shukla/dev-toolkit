@@ -11,7 +11,7 @@ A growing collection of small, focused utilities I build and use while learning 
 | Category | Folder | Tools |
 | --- | --- | --- |
 | Data | `tools/data/` | JSON Pretty, CSV to JSON, Base64 Tool, JSON Diff |
-| Security | `tools/security/` | Password Generator |
+| Security | `tools/security/` | Password Generator, Hash Checker |
 | Files | `tools/files/` | File Organizer |
 | Documentation | `tools/docs/` | Markdown TOC |
 | Examples | `tools/examples/` | Hello example |
@@ -73,6 +73,16 @@ python3 tools/security/password-generator/password_generator.py --length 20 --co
 ```
 
 Details: [tools/security/password-generator/README.md](tools/security/password-generator/README.md)
+
+### Hash Checker — `tools/security/hash-checker/`
+
+Compute file hashes with MD5, SHA-256, SHA-512, BLAKE2, and more, or verify a file against an expected hash with a script-friendly exit code.
+
+```bash
+python3 tools/security/hash-checker/hash_checker.py file.iso --check <expected-hash>
+```
+
+Details: [tools/security/hash-checker/README.md](tools/security/hash-checker/README.md)
 
 ---
 
@@ -144,6 +154,7 @@ dev-toolkit/
 |   |   |-- csv-to-json/
 |   |   `-- json-pretty/
 |   |-- security/        # password and access helpers
+|   |   |-- hash-checker/
 |   |   `-- password-generator/
 |   |-- files/           # folder and file helpers
 |   |   `-- file-organizer/
