@@ -12,7 +12,7 @@ A growing collection of small, focused utilities I build and use while learning 
 | --- | --- | --- |
 | Data | `tools/data/` | JSON Pretty, CSV to JSON, Base64 Tool, JSON Diff |
 | Security | `tools/security/` | Password Generator, Hash Checker, Password Strength Checker |
-| Files | `tools/files/` | File Organizer |
+| Files | `tools/files/` | File Organizer, Duplicate Finder |
 | Documentation | `tools/docs/` | Markdown TOC |
 | Examples | `tools/examples/` | Hello example |
 
@@ -108,6 +108,16 @@ python3 tools/files/file-organizer/organize_files.py ~/Downloads --dry-run
 
 Details: [tools/files/file-organizer/README.md](tools/files/file-organizer/README.md)
 
+### Duplicate Finder — `tools/files/duplicate-finder/`
+
+Find files with identical content anywhere in a folder tree, grouped by hash, with the wasted space from extra copies. It reports only — it never deletes anything.
+
+```bash
+python3 tools/files/duplicate-finder/duplicate_finder.py ~/Pictures
+```
+
+Details: [tools/files/duplicate-finder/README.md](tools/files/duplicate-finder/README.md)
+
 ---
 
 ## Documentation tools
@@ -168,6 +178,7 @@ dev-toolkit/
 |   |   |-- password-strength/
 |   |   `-- password-generator/
 |   |-- files/           # folder and file helpers
+|   |   |-- duplicate-finder/
 |   |   `-- file-organizer/
 |   |-- docs/            # documentation helpers
 |   |   `-- markdown-toc/
