@@ -10,7 +10,7 @@ A growing collection of small, focused utilities I build and use while learning 
 
 | Category | Folder | Tools |
 | --- | --- | --- |
-| Data | `tools/data/` | JSON Pretty, CSV to JSON, Base64 Tool |
+| Data | `tools/data/` | JSON Pretty, CSV to JSON, Base64 Tool, JSON Diff |
 | Security | `tools/security/` | Password Generator |
 | Files | `tools/files/` | File Organizer |
 | Documentation | `tools/docs/` | Markdown TOC |
@@ -49,6 +49,16 @@ python3 tools/data/base64-tool/base64_tool.py encode "hello world"
 ```
 
 Details: [tools/data/base64-tool/README.md](tools/data/base64-tool/README.md)
+
+### JSON Diff — `tools/data/json-diff/`
+
+Compare two JSON files key by key and print added, removed, and changed values with their paths.
+
+```bash
+python3 tools/data/json-diff/json_diff.py before.json after.json
+```
+
+Details: [tools/data/json-diff/README.md](tools/data/json-diff/README.md)
 
 ---
 
@@ -129,6 +139,7 @@ python3 -m unittest discover -s tests -v
 dev-toolkit/
 |-- tools/
 |   |-- data/            # data-format utilities
+|   |   |-- json-diff/
 |   |   |-- base64-tool/
 |   |   |-- csv-to-json/
 |   |   `-- json-pretty/
