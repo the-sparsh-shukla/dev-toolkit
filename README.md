@@ -10,7 +10,7 @@ A growing collection of small, focused utilities I build and use while learning 
 
 | Category | Folder | Tools |
 | --- | --- | --- |
-| Data | `tools/data/` | JSON Pretty, CSV to JSON, Base64 Tool, JSON Diff, JSON to CSV |
+| Data | `tools/data/` | JSON Pretty, CSV to JSON, Base64 Tool, JSON Diff, JSON to CSV, Color Converter |
 | Security | `tools/security/` | Password Generator, Hash Checker, Password Strength Checker |
 | Files | `tools/files/` | File Organizer, Duplicate Finder, Bulk Rename |
 | Documentation | `tools/docs/` | Markdown TOC, Word Counter, Markdown Link Checker |
@@ -70,6 +70,16 @@ python3 tools/data/json-to-csv/json_to_csv.py people.json
 ```
 
 Details: [tools/data/json-to-csv/README.md](tools/data/json-to-csv/README.md)
+
+### Color Converter — `tools/data/color-converter/`
+
+Convert colors between hex, RGB, and HSL. Accepts `#ff8000`, `rgb(255, 128, 0)`, plain `255,128,0`, or an `hsl(...)` value and prints the format you ask for.
+
+```bash
+python3 tools/data/color-converter/color_converter.py "#ff8000" --to hsl
+```
+
+Details: [tools/data/color-converter/README.md](tools/data/color-converter/README.md)
 
 ---
 
@@ -228,6 +238,7 @@ dev-toolkit/
 |   |   |-- csv-to-json/
 |   |   |-- json-diff/
 |   |   |-- json-to-csv/
+|   |   |-- color-converter/
 |   |   `-- json-pretty/
 |   |-- security/        # password and access helpers
 |   |   |-- hash-checker/
