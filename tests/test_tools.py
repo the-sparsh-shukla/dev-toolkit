@@ -29,6 +29,7 @@ organize_files = load_module(
     "organize_files", ROOT / "tools" / "files" / "file-organizer" / "organize_files.py"
 )
 markdown_toc = load_module("markdown_toc", ROOT / "tools" / "docs" / "markdown-toc" / "markdown_toc.py")
+base64_tool = load_module("base64_tool", ROOT / "tools/data/base64-tool/base64_tool.py")
 csv_to_json = load_module("csv_to_json", ROOT / "tools/data/csv-to-json/csv_to_json.py")
 
 
@@ -155,6 +156,24 @@ class CsvToJsonTest(unittest.TestCase):
     def test_empty_input_raises(self):
         with self.assertRaises(ValueError):
             csv_to_json.convert_csv("")
+
+
+class Base64ToolTest(unittest.TestCase):
+    def test_encode_decode_roundtrip(self):
+        encoded = base64_tool.encode_text("hello toolkit")
+        self.assertEqual(encoded, "aGVsbG8gdG9vbGtpdA==")
+        self.assertEqual(base64_tool.decode_text(encoded), "hello toolkit")
+
+    def test_urlsafe_alphabet(self):
+        encoded = base64_tool.encode_text("\xff\xfe binary-ish \u2603", urlsafe=True)
+        self.assertNotIn("+", encoded)
+        self.assertNotIn("/", encoded)
+        self.assertEqual(base64_tool.decode_text(encoded, urlsafe=True), "\xff\xfe binary-ish \u2603")
+
+    def test_invalid_decode_raises_and_whitespace_ok(self):
+        with self.assertRaises(ValueError):
+            base64_tool.decode_text("not!base64!!")
+        self.assertEqual(base64_tool.decode_text("aGVs bG8="), "hello")
 
 if __name__ == "__main__":
     unittest.main()
