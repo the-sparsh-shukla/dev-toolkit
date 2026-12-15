@@ -39,6 +39,7 @@ hash_checker = load_module("hash_checker", ROOT / "tools/security/hash-checker/h
 json_diff = load_module("json_diff", ROOT / "tools/data/json-diff/json_diff.py")
 base64_tool = load_module("base64_tool", ROOT / "tools/data/base64-tool/base64_tool.py")
 csv_to_json = load_module("csv_to_json", ROOT / "tools/data/csv-to-json/csv_to_json.py")
+folder_size = load_module("folder_size", ROOT / "tools" / "files" / "folder-size-reporter" / "folder_size.py")
 uuid_generator = load_module("uuid_generator", ROOT / "tools" / "security" / "uuid-generator" / "uuid_generator.py")
 jwt_decoder = load_module("jwt_decoder", ROOT / "tools" / "data" / "jwt-decoder" / "jwt_decoder.py")
 base_converter = load_module("base_converter", ROOT / "tools" / "data" / "number-base-converter" / "base_converter.py")
@@ -433,6 +434,24 @@ class UuidGeneratorTest(unittest.TestCase):
     def test_invalid_options_raise(self):
         with self.assertRaises(ValueError): uuid_generator.generate_uuid(9)
         with self.assertRaises(ValueError): uuid_generator.generate_uuids(0, 4)
+
+
+class FolderSizeTest(unittest.TestCase):
+    def test_scan_counts_and_sizes(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "a.txt").write_text("12345")
+            (root / "sub").mkdir()
+            (root / "sub" / "b.bin").write_bytes(b"x" * 100)
+            out = folder_size.scan_folder(root)
+            self.assertEqual(out["total_bytes"], 105)
+            self.assertEqual(out["file_count"], 2)
+            self.assertEqual(out["largest_files"][0]["size"], 100)
+
+    def test_format_and_missing_path(self):
+        self.assertEqual(folder_size.format_size(512), "512 B")
+        self.assertEqual(folder_size.format_size(2048), "2.0 KB")
+        with self.assertRaises(ValueError): folder_size.scan_folder("no-such-path-xyz")
 
 
 if __name__ == "__main__":

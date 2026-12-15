@@ -12,7 +12,7 @@ A growing collection of small, focused utilities I build and use while learning 
 | --- | --- | --- |
 | Data | `tools/data/` | JSON Pretty, CSV to JSON, Base64 Tool, JSON Diff, JSON to CSV, Color Converter, Number Base Converter, JWT Decoder |
 | Security | `tools/security/` | Password Generator, Hash Checker, Password Strength Checker, UUID Generator |
-| Files | `tools/files/` | File Organizer, Duplicate Finder, Bulk Rename |
+| Files | `tools/files/` | File Organizer, Duplicate Finder, Bulk Rename, Folder Size Reporter |
 | Documentation | `tools/docs/` | Markdown TOC, Word Counter, Markdown Link Checker |
 | Text | `tools/text/` | Case Converter |
 | Examples | `tools/examples/` | Hello example |
@@ -179,6 +179,16 @@ python3 tools/files/bulk-rename/bulk_rename.py ~/photos --prefix "2026-" --index
 
 Details: [tools/files/bulk-rename/README.md](tools/files/bulk-rename/README.md)
 
+### Folder Size Reporter — `tools/files/folder-size-reporter/`
+
+Measure any folder tree with total size, file and folder counts, and a largest-files list, in plain text or JSON.
+
+```bash
+python3 tools/files/folder-size-reporter/folder_size.py ~/Downloads
+```
+
+Details: [tools/files/folder-size-reporter/README.md](tools/files/folder-size-reporter/README.md)
+
 ---
 
 ## Documentation tools
@@ -280,6 +290,7 @@ dev-toolkit/
 |   |-- files/           # folder and file helpers
 |   |   |-- bulk-rename/
 |   |   |-- duplicate-finder/
+|   |   |-- folder-size-reporter/
 |   |   `-- file-organizer/
 |   |-- docs/            # documentation helpers
 |   |   |-- markdown-link-checker/
