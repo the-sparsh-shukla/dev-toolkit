@@ -14,7 +14,7 @@ A growing collection of small, focused utilities I build and use while learning 
 | Security | `tools/security/` | Password Generator, Hash Checker, Password Strength Checker, UUID Generator |
 | Files | `tools/files/` | File Organizer, Duplicate Finder, Bulk Rename, Folder Size Reporter, Extension Stats, Text Search |
 | Documentation | `tools/docs/` | Markdown TOC, Word Counter, Markdown Link Checker, Text Diff, HTML to Text |
-| Text | `tools/text/` | Case Converter |
+| Text | `tools/text/` | Case Converter, Slugify |
 | Examples | `tools/examples/` | Hello example |
 
 ---
@@ -277,6 +277,16 @@ python3 tools/text/case-converter/case_converter.py "myVariableName" --style sna
 
 Details: [tools/text/case-converter/README.md](tools/text/case-converter/README.md)
 
+### Slugify — `tools/text/slugify/`
+
+Turn titles into URL-friendly slugs with accents folded, punctuation collapsed, and an optional separator and length limit.
+
+```bash
+python3 tools/text/slugify/slugify.py "My First Blog Post!"
+```
+
+Details: [tools/text/slugify/README.md](tools/text/slugify/README.md)
+
 ---
 
 ## Examples
@@ -341,6 +351,7 @@ dev-toolkit/
 |   |   |-- html-to-text/
 |   |   `-- word-counter/
 |   |-- text/            # text utilities
+|   |   |-- slugify/
 |   |   `-- case-converter/
 |   `-- examples/        # small starter examples
 |       `-- hello.py

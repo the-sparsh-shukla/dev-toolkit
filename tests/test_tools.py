@@ -39,6 +39,7 @@ hash_checker = load_module("hash_checker", ROOT / "tools/security/hash-checker/h
 json_diff = load_module("json_diff", ROOT / "tools/data/json-diff/json_diff.py")
 base64_tool = load_module("base64_tool", ROOT / "tools/data/base64-tool/base64_tool.py")
 csv_to_json = load_module("csv_to_json", ROOT / "tools/data/csv-to-json/csv_to_json.py")
+slugify = load_module("slugify", ROOT / "tools" / "text" / "slugify" / "slugify.py")
 html_to_text = load_module("html_to_text", ROOT / "tools" / "docs" / "html-to-text" / "html_to_text.py")
 text_diff = load_module("text_diff", ROOT / "tools" / "docs" / "text-diff" / "text_diff.py")
 text_search = load_module("text_search", ROOT / "tools" / "files" / "text-search" / "text_search.py")
@@ -519,6 +520,23 @@ class HtmlToTextTest(unittest.TestCase):
     def test_empty_input(self):
         self.assertEqual(html_to_text.html_to_text(""), "")
         self.assertEqual(html_to_text.html_to_text("<p>  </p>"), "")
+
+
+class SlugifyTest(unittest.TestCase):
+    def test_basic_and_punctuation(self):
+        self.assertEqual(slugify.slugify("My First Blog Post!"), "my-first-blog-post")
+        self.assertEqual(slugify.slugify("  Hello,   World -- Again  "), "hello-world-again")
+
+    def test_accents_separator_and_length(self):
+        self.assertEqual(slugify.slugify("Café Déjà Vu"), "cafe-deja-vu")
+        self.assertEqual(slugify.slugify("One Two", separator="_"), "one_two")
+        self.assertEqual(slugify.slugify("hello world again", max_length=11), "hello-world")
+
+    def test_empty_and_invalid_separator(self):
+        self.assertEqual(slugify.slugify(""), "")
+        self.assertEqual(slugify.slugify("!!!"), "")
+        with self.assertRaises(ValueError): slugify.slugify("x", separator="ab")
+        with self.assertRaises(ValueError): slugify.slugify("x", separator="a")
 
 
 if __name__ == "__main__":
