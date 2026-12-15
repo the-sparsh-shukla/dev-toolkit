@@ -13,7 +13,7 @@ A growing collection of small, focused utilities I build and use while learning 
 | Data | `tools/data/` | JSON Pretty, CSV to JSON, Base64 Tool, JSON Diff |
 | Security | `tools/security/` | Password Generator, Hash Checker, Password Strength Checker |
 | Files | `tools/files/` | File Organizer, Duplicate Finder, Bulk Rename |
-| Documentation | `tools/docs/` | Markdown TOC |
+| Documentation | `tools/docs/` | Markdown TOC, Word Counter |
 | Examples | `tools/examples/` | Hello example |
 
 ---
@@ -142,6 +142,16 @@ python3 tools/docs/markdown-toc/markdown_toc.py README.md
 
 Details: [tools/docs/markdown-toc/README.md](tools/docs/markdown-toc/README.md)
 
+### Word Counter — `tools/docs/word-counter/`
+
+Count words, sentences, paragraphs, and estimated reading time in a text or Markdown file, with a JSON output mode for scripts.
+
+```bash
+python3 tools/docs/word-counter/word_counter.py essay.md --json
+```
+
+Details: [tools/docs/word-counter/README.md](tools/docs/word-counter/README.md)
+
 ---
 
 ## Examples
@@ -192,6 +202,7 @@ dev-toolkit/
 |   |   |-- bulk-rename/
 |   |   `-- file-organizer/
 |   |-- docs/            # documentation helpers
+|   |   |-- word-counter/
 |   |   `-- markdown-toc/
 |   `-- examples/        # small starter examples
 |       `-- hello.py
