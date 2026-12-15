@@ -13,7 +13,7 @@ A growing collection of small, focused utilities I build and use while learning 
 | Data | `tools/data/` | JSON Pretty, CSV to JSON, Base64 Tool, JSON Diff, JSON to CSV, Color Converter, Number Base Converter, JWT Decoder |
 | Security | `tools/security/` | Password Generator, Hash Checker, Password Strength Checker, UUID Generator |
 | Files | `tools/files/` | File Organizer, Duplicate Finder, Bulk Rename, Folder Size Reporter, Extension Stats, Text Search |
-| Documentation | `tools/docs/` | Markdown TOC, Word Counter, Markdown Link Checker |
+| Documentation | `tools/docs/` | Markdown TOC, Word Counter, Markdown Link Checker, Text Diff |
 | Text | `tools/text/` | Case Converter |
 | Examples | `tools/examples/` | Hello example |
 
@@ -243,6 +243,16 @@ python3 tools/docs/markdown-link-checker/markdown_link_checker.py README.md
 
 Details: [tools/docs/markdown-link-checker/README.md](tools/docs/markdown-link-checker/README.md)
 
+### Text Diff — `tools/docs/text-diff/`
+
+Show a unified diff between two text files, with an added/removed/unchanged summary and a script-friendly exit code.
+
+```bash
+python3 tools/docs/text-diff/text_diff.py draft_v1.txt draft_v2.txt
+```
+
+Details: [tools/docs/text-diff/README.md](tools/docs/text-diff/README.md)
+
 ---
 
 ## Text tools
@@ -317,6 +327,7 @@ dev-toolkit/
 |   |-- docs/            # documentation helpers
 |   |   |-- markdown-link-checker/
 |   |   |-- markdown-toc/
+|   |   |-- text-diff/
 |   |   `-- word-counter/
 |   |-- text/            # text utilities
 |   |   `-- case-converter/
