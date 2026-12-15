@@ -12,7 +12,7 @@ A growing collection of small, focused utilities I build and use while learning 
 | --- | --- | --- |
 | Data | `tools/data/` | JSON Pretty, CSV to JSON, Base64 Tool, JSON Diff, JSON to CSV, Color Converter, Number Base Converter, JWT Decoder |
 | Security | `tools/security/` | Password Generator, Hash Checker, Password Strength Checker, UUID Generator |
-| Files | `tools/files/` | File Organizer, Duplicate Finder, Bulk Rename, Folder Size Reporter |
+| Files | `tools/files/` | File Organizer, Duplicate Finder, Bulk Rename, Folder Size Reporter, Extension Stats |
 | Documentation | `tools/docs/` | Markdown TOC, Word Counter, Markdown Link Checker |
 | Text | `tools/text/` | Case Converter |
 | Examples | `tools/examples/` | Hello example |
@@ -189,6 +189,16 @@ python3 tools/files/folder-size-reporter/folder_size.py ~/Downloads
 
 Details: [tools/files/folder-size-reporter/README.md](tools/files/folder-size-reporter/README.md)
 
+### Extension Stats — `tools/files/extension-stats/`
+
+Summarize a folder by file extension with file counts and total bytes per type, sortable by count or size.
+
+```bash
+python3 tools/files/extension-stats/extension_stats.py ~/Downloads --sort size
+```
+
+Details: [tools/files/extension-stats/README.md](tools/files/extension-stats/README.md)
+
 ---
 
 ## Documentation tools
@@ -291,6 +301,7 @@ dev-toolkit/
 |   |   |-- bulk-rename/
 |   |   |-- duplicate-finder/
 |   |   |-- folder-size-reporter/
+|   |   |-- extension-stats/
 |   |   `-- file-organizer/
 |   |-- docs/            # documentation helpers
 |   |   |-- markdown-link-checker/

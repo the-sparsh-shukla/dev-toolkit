@@ -39,6 +39,7 @@ hash_checker = load_module("hash_checker", ROOT / "tools/security/hash-checker/h
 json_diff = load_module("json_diff", ROOT / "tools/data/json-diff/json_diff.py")
 base64_tool = load_module("base64_tool", ROOT / "tools/data/base64-tool/base64_tool.py")
 csv_to_json = load_module("csv_to_json", ROOT / "tools/data/csv-to-json/csv_to_json.py")
+extension_stats = load_module("extension_stats", ROOT / "tools" / "files" / "extension-stats" / "extension_stats.py")
 folder_size = load_module("folder_size", ROOT / "tools" / "files" / "folder-size-reporter" / "folder_size.py")
 uuid_generator = load_module("uuid_generator", ROOT / "tools" / "security" / "uuid-generator" / "uuid_generator.py")
 jwt_decoder = load_module("jwt_decoder", ROOT / "tools" / "data" / "jwt-decoder" / "jwt_decoder.py")
@@ -452,6 +453,26 @@ class FolderSizeTest(unittest.TestCase):
         self.assertEqual(folder_size.format_size(512), "512 B")
         self.assertEqual(folder_size.format_size(2048), "2.0 KB")
         with self.assertRaises(ValueError): folder_size.scan_folder("no-such-path-xyz")
+
+
+class ExtensionStatsTest(unittest.TestCase):
+    def test_groups_by_extension(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "a.txt").write_text("12345")
+            (root / "b.TXT").write_text("123")
+            (root / "c.log").write_text("12")
+            (root / "README").write_text("1")
+            rows = {r["extension"]: r for r in extension_stats.extension_stats(root)}
+            self.assertEqual(rows["txt"]["count"], 2)
+            self.assertEqual(rows["txt"]["total_bytes"], 8)
+            self.assertEqual(rows["log"]["count"], 1)
+            self.assertEqual(rows["[no extension]"]["count"], 1)
+
+    def test_sort_by_size_and_missing_path(self):
+        rows = [{"extension": "a", "count": 9, "total_bytes": 10}, {"extension": "b", "count": 1, "total_bytes": 999}]
+        self.assertEqual(extension_stats.sort_stats(rows, "size")[0]["extension"], "b")
+        with self.assertRaises(ValueError): extension_stats.extension_stats("no-such-path-xyz")
 
 
 if __name__ == "__main__":
