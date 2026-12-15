@@ -39,6 +39,7 @@ hash_checker = load_module("hash_checker", ROOT / "tools/security/hash-checker/h
 json_diff = load_module("json_diff", ROOT / "tools/data/json-diff/json_diff.py")
 base64_tool = load_module("base64_tool", ROOT / "tools/data/base64-tool/base64_tool.py")
 csv_to_json = load_module("csv_to_json", ROOT / "tools/data/csv-to-json/csv_to_json.py")
+text_diff = load_module("text_diff", ROOT / "tools" / "docs" / "text-diff" / "text_diff.py")
 text_search = load_module("text_search", ROOT / "tools" / "files" / "text-search" / "text_search.py")
 extension_stats = load_module("extension_stats", ROOT / "tools" / "files" / "extension-stats" / "extension_stats.py")
 folder_size = load_module("folder_size", ROOT / "tools" / "files" / "folder-size-reporter" / "folder_size.py")
@@ -492,6 +493,19 @@ class TextSearchTest(unittest.TestCase):
             self.assertEqual(len(text_search.search_text(root, "hello")), 1)
             with self.assertRaises(ValueError): text_search.search_text(root, "")
             with self.assertRaises(ValueError): text_search.search_text("no-such-path-xyz", "x")
+
+
+class TextDiffTest(unittest.TestCase):
+    def test_diff_and_stats(self):
+        old = "one\ntwo\nthree\n"; new = "one\nTWO\nthree\nfour\n"
+        out = text_diff.diff_text(old, new)
+        self.assertIn("-two", out); self.assertIn("+TWO", out); self.assertIn("+four", out)
+        stats = text_diff.diff_stats(old, new)
+        self.assertEqual(stats["added"], 2); self.assertEqual(stats["removed"], 1); self.assertEqual(stats["unchanged"], 2)
+
+    def test_identical_has_no_diff(self):
+        self.assertEqual(text_diff.diff_text("same\n", "same\n"), "")
+        self.assertEqual(text_diff.diff_stats("same\n", "same\n"), {"added": 0, "removed": 0, "unchanged": 1})
 
 
 if __name__ == "__main__":
