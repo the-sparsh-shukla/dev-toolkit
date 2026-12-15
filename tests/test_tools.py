@@ -29,6 +29,7 @@ organize_files = load_module(
     "organize_files", ROOT / "tools" / "files" / "file-organizer" / "organize_files.py"
 )
 markdown_toc = load_module("markdown_toc", ROOT / "tools" / "docs" / "markdown-toc" / "markdown_toc.py")
+markdown_link_checker = load_module("markdown_link_checker", ROOT / "tools/docs/markdown-link-checker/markdown_link_checker.py")
 word_counter = load_module("word_counter", ROOT / "tools/docs/word-counter/word_counter.py")
 bulk_rename = load_module("bulk_rename", ROOT / "tools/files/bulk-rename/bulk_rename.py")
 duplicate_finder = load_module("duplicate_finder", ROOT / "tools/files/duplicate-finder/duplicate_finder.py")
@@ -302,6 +303,23 @@ class WordCounterTest(unittest.TestCase):
         self.assertEqual(word_counter.analyze_text("")["words"], 0)
         big = "word " * 400
         self.assertEqual(word_counter.analyze_text(big)["reading_minutes"], 2.0)
+
+
+class MarkdownLinkCheckerTest(unittest.TestCase):
+    def test_extract_and_classify(self):
+        links = markdown_link_checker.extract_links("[a](b.md) ![i](img.png) [web](https://example.com)")
+        self.assertEqual(links, [("a", "b.md"), ("i", "img.png"), ("web", "https://example.com")])
+        self.assertTrue(markdown_link_checker.is_local_target("docs/page.md#top"))
+        self.assertFalse(markdown_link_checker.is_local_target("#section"))
+        self.assertFalse(markdown_link_checker.is_local_target("https://example.com/x"))
+
+    def test_broken_local_links_only(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            (folder / "real.md").write_text("# Real", encoding="utf-8")
+            doc = folder / "doc.md"
+            doc.write_text("[ok](real.md) [bad](missing.md) [web](https://example.com) [top](#real) [anch](real.md#real)", encoding="utf-8")
+            self.assertEqual(markdown_link_checker.find_broken_links(doc), ["missing.md"])
 
 if __name__ == "__main__":
     unittest.main()
