@@ -29,6 +29,7 @@ organize_files = load_module(
     "organize_files", ROOT / "tools" / "files" / "file-organizer" / "organize_files.py"
 )
 markdown_toc = load_module("markdown_toc", ROOT / "tools" / "docs" / "markdown-toc" / "markdown_toc.py")
+case_converter = load_module("case_converter", ROOT / "tools/text/case-converter/case_converter.py")
 markdown_link_checker = load_module("markdown_link_checker", ROOT / "tools/docs/markdown-link-checker/markdown_link_checker.py")
 word_counter = load_module("word_counter", ROOT / "tools/docs/word-counter/word_counter.py")
 bulk_rename = load_module("bulk_rename", ROOT / "tools/files/bulk-rename/bulk_rename.py")
@@ -320,6 +321,26 @@ class MarkdownLinkCheckerTest(unittest.TestCase):
             doc = folder / "doc.md"
             doc.write_text("[ok](real.md) [bad](missing.md) [web](https://example.com) [top](#real) [anch](real.md#real)", encoding="utf-8")
             self.assertEqual(markdown_link_checker.find_broken_links(doc), ["missing.md"])
+
+
+class CaseConverterTest(unittest.TestCase):
+    def test_split_words_handles_all_styles(self):
+        self.assertEqual(case_converter.split_words("helloWorld"), ["hello", "World"])
+        self.assertEqual(case_converter.split_words("my-name_is fine"), ["my", "name", "is", "fine"])
+        self.assertEqual(case_converter.split_words("HTTPServer"), ["HTTP", "Server"])
+
+    def test_convert_styles(self):
+        self.assertEqual(case_converter.convert("helloWorld", "snake"), "hello_world")
+        self.assertEqual(case_converter.convert("hello_world", "camel"), "helloWorld")
+        self.assertEqual(case_converter.convert("hello world", "pascal"), "HelloWorld")
+        self.assertEqual(case_converter.convert("helloWorld", "kebab"), "hello-world")
+        self.assertEqual(case_converter.convert("helloWorld", "upper_snake"), "HELLO_WORLD")
+        self.assertEqual(case_converter.convert("hello_world", "title"), "Hello World")
+
+    def test_empty_and_invalid_style(self):
+        self.assertEqual(case_converter.convert("", "snake"), "")
+        with self.assertRaises(ValueError):
+            case_converter.convert("abc", "random-case")
 
 if __name__ == "__main__":
     unittest.main()

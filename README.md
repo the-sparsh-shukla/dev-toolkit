@@ -14,6 +14,7 @@ A growing collection of small, focused utilities I build and use while learning 
 | Security | `tools/security/` | Password Generator, Hash Checker, Password Strength Checker |
 | Files | `tools/files/` | File Organizer, Duplicate Finder, Bulk Rename |
 | Documentation | `tools/docs/` | Markdown TOC, Word Counter, Markdown Link Checker |
+| Text | `tools/text/` | Case Converter |
 | Examples | `tools/examples/` | Hello example |
 
 ---
@@ -162,6 +163,16 @@ python3 tools/docs/markdown-link-checker/markdown_link_checker.py README.md
 
 Details: [tools/docs/markdown-link-checker/README.md](tools/docs/markdown-link-checker/README.md)
 
+### Case Converter — `tools/text/case-converter/`
+
+Convert names between snake_case, kebab-case, camelCase, PascalCase, and more, parsing any of those styles as input.
+
+```bash
+python3 tools/text/case-converter/case_converter.py "myVariableName" --style snake
+```
+
+Details: [tools/text/case-converter/README.md](tools/text/case-converter/README.md)
+
 ---
 
 ## Examples
@@ -199,22 +210,24 @@ python3 -m unittest discover -s tests -v
 dev-toolkit/
 |-- tools/
 |   |-- data/            # data-format utilities
-|   |   |-- json-diff/
 |   |   |-- base64-tool/
 |   |   |-- csv-to-json/
+|   |   |-- json-diff/
 |   |   `-- json-pretty/
 |   |-- security/        # password and access helpers
 |   |   |-- hash-checker/
-|   |   |-- password-strength/
-|   |   `-- password-generator/
+|   |   |-- password-generator/
+|   |   `-- password-strength/
 |   |-- files/           # folder and file helpers
-|   |   |-- duplicate-finder/
 |   |   |-- bulk-rename/
+|   |   |-- duplicate-finder/
 |   |   `-- file-organizer/
 |   |-- docs/            # documentation helpers
-|   |   |-- word-counter/
 |   |   |-- markdown-link-checker/
-|   |   `-- markdown-toc/
+|   |   |-- markdown-toc/
+|   |   `-- word-counter/
+|   |-- text/            # text utilities
+|   |   `-- case-converter/
 |   `-- examples/        # small starter examples
 |       `-- hello.py
 |-- tests/               # tests for every tool
