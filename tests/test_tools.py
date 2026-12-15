@@ -39,6 +39,7 @@ hash_checker = load_module("hash_checker", ROOT / "tools/security/hash-checker/h
 json_diff = load_module("json_diff", ROOT / "tools/data/json-diff/json_diff.py")
 base64_tool = load_module("base64_tool", ROOT / "tools/data/base64-tool/base64_tool.py")
 csv_to_json = load_module("csv_to_json", ROOT / "tools/data/csv-to-json/csv_to_json.py")
+json_to_csv = load_module("json_to_csv", ROOT / "tools" / "data" / "json-to-csv" / "json_to_csv.py")
 
 
 class JsonPrettyTest(unittest.TestCase):
@@ -341,6 +342,22 @@ class CaseConverterTest(unittest.TestCase):
         self.assertEqual(case_converter.convert("", "snake"), "")
         with self.assertRaises(ValueError):
             case_converter.convert("abc", "random-case")
+
+class JsonToCsvTest(unittest.TestCase):
+    def test_array_of_objects(self):
+        out = json_to_csv.convert_json_to_csv('[{"name": "Asha", "age": 21}, {"name": "Ravi", "age": 22}]')
+        self.assertEqual(out, "name,age\nAsha,21\nRavi,22\n")
+
+    def test_union_of_keys_and_nested_values(self):
+        out = json_to_csv.convert_json_to_csv('[{"a": 1}, {"b": true, "c": {"x": 2}}]')
+        self.assertEqual(out, 'a,b,c\n1,,\n,true,"{""x"":2}"\n')
+
+    def test_single_object_and_invalid(self):
+        self.assertEqual(json_to_csv.convert_json_to_csv('{"a": 1}'), "a\n1\n")
+        with self.assertRaises(ValueError): json_to_csv.convert_json_to_csv("[1, 2]")
+        with self.assertRaises(ValueError): json_to_csv.convert_json_to_csv("{not json")
+        with self.assertRaises(ValueError): json_to_csv.convert_json_to_csv("[]", delimiter="::")
+
 
 if __name__ == "__main__":
     unittest.main()

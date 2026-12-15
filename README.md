@@ -10,7 +10,7 @@ A growing collection of small, focused utilities I build and use while learning 
 
 | Category | Folder | Tools |
 | --- | --- | --- |
-| Data | `tools/data/` | JSON Pretty, CSV to JSON, Base64 Tool, JSON Diff |
+| Data | `tools/data/` | JSON Pretty, CSV to JSON, Base64 Tool, JSON Diff, JSON to CSV |
 | Security | `tools/security/` | Password Generator, Hash Checker, Password Strength Checker |
 | Files | `tools/files/` | File Organizer, Duplicate Finder, Bulk Rename |
 | Documentation | `tools/docs/` | Markdown TOC, Word Counter, Markdown Link Checker |
@@ -60,6 +60,16 @@ python3 tools/data/json-diff/json_diff.py before.json after.json
 ```
 
 Details: [tools/data/json-diff/README.md](tools/data/json-diff/README.md)
+
+### JSON to CSV — `tools/data/json-to-csv/`
+
+Convert a JSON array of objects (or a single object) into CSV. Columns are the union of all object keys in first-seen order, missing values stay blank, and nested values are written as compact JSON.
+
+```bash
+python3 tools/data/json-to-csv/json_to_csv.py people.json
+```
+
+Details: [tools/data/json-to-csv/README.md](tools/data/json-to-csv/README.md)
 
 ---
 
@@ -217,6 +227,7 @@ dev-toolkit/
 |   |   |-- base64-tool/
 |   |   |-- csv-to-json/
 |   |   |-- json-diff/
+|   |   |-- json-to-csv/
 |   |   `-- json-pretty/
 |   |-- security/        # password and access helpers
 |   |   |-- hash-checker/
