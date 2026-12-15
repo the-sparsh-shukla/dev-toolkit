@@ -29,6 +29,7 @@ organize_files = load_module(
     "organize_files", ROOT / "tools" / "files" / "file-organizer" / "organize_files.py"
 )
 markdown_toc = load_module("markdown_toc", ROOT / "tools" / "docs" / "markdown-toc" / "markdown_toc.py")
+duplicate_finder = load_module("duplicate_finder", ROOT / "tools/files/duplicate-finder/duplicate_finder.py")
 password_strength = load_module("password_strength", ROOT / "tools/security/password-strength/password_strength.py")
 hash_checker = load_module("hash_checker", ROOT / "tools/security/hash-checker/hash_checker.py")
 json_diff = load_module("json_diff", ROOT / "tools/data/json-diff/json_diff.py")
@@ -234,6 +235,28 @@ class PasswordStrengthTest(unittest.TestCase):
         strong = password_strength.analyze("Tr7!kQ9zmX2wLpV4")
         self.assertFalse(strong["is_common"])
         self.assertTrue(strong["has_lower"] and strong["has_upper"] and strong["has_digit"] and strong["has_symbol"])
+
+
+class DuplicateFinderTest(unittest.TestCase):
+    def test_finds_identical_content_only(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            (folder / "a.txt").write_text("same content", encoding="utf-8")
+            (folder / "sub").mkdir()
+            (folder / "sub" / "b.txt").write_text("same content", encoding="utf-8")
+            (folder / "different.txt").write_text("same size!!", encoding="utf-8")
+            (folder / "unique.txt").write_text("one of a kind content", encoding="utf-8")
+            groups = duplicate_finder.find_duplicates(folder)
+            self.assertEqual(len(groups), 1)
+            paths = list(groups.values())[0]
+            self.assertEqual({p.name for p in paths}, {"a.txt", "b.txt"})
+
+    def test_no_duplicates_and_min_size(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            (folder / "a.txt").write_text("x", encoding="utf-8")
+            (folder / "b.txt").write_text("x", encoding="utf-8")
+            self.assertEqual(duplicate_finder.find_duplicates(folder, min_size=2), {})
 
 if __name__ == "__main__":
     unittest.main()
