@@ -29,6 +29,7 @@ organize_files = load_module(
     "organize_files", ROOT / "tools" / "files" / "file-organizer" / "organize_files.py"
 )
 markdown_toc = load_module("markdown_toc", ROOT / "tools" / "docs" / "markdown-toc" / "markdown_toc.py")
+json_diff = load_module("json_diff", ROOT / "tools/data/json-diff/json_diff.py")
 base64_tool = load_module("base64_tool", ROOT / "tools/data/base64-tool/base64_tool.py")
 csv_to_json = load_module("csv_to_json", ROOT / "tools/data/csv-to-json/csv_to_json.py")
 
@@ -174,6 +175,22 @@ class Base64ToolTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             base64_tool.decode_text("not!base64!!")
         self.assertEqual(base64_tool.decode_text("aGVs bG8="), "hello")
+
+
+class JsonDiffTest(unittest.TestCase):
+    def test_no_differences(self):
+        self.assertEqual(json_diff.diff_json('{"a": 1}', '{"a": 1}'), [])
+
+    def test_added_removed_and_changed(self):
+        lines = json_diff.diff_json('{"keep": 1, "gone": 2, "chg": "x"}', '{"keep": 1, "chg": "y", "fresh": true}')
+        self.assertIn('- $.gone: 2', lines)
+        self.assertIn('~ $.chg: "x" -> "y"', lines)
+        self.assertIn('+ $.fresh: true', lines)
+
+    def test_nested_and_list_paths(self):
+        lines = json_diff.diff_values({"a": {"b": [1, 2]}}, {"a": {"b": [1, 3, 4]}})
+        self.assertIn('~ $.a.b[1]: 2 -> 3', lines)
+        self.assertIn('+ $.a.b[2]: 4', lines)
 
 if __name__ == "__main__":
     unittest.main()
