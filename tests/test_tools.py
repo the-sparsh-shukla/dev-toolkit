@@ -29,6 +29,7 @@ organize_files = load_module(
     "organize_files", ROOT / "tools" / "files" / "file-organizer" / "organize_files.py"
 )
 markdown_toc = load_module("markdown_toc", ROOT / "tools" / "docs" / "markdown-toc" / "markdown_toc.py")
+word_counter = load_module("word_counter", ROOT / "tools/docs/word-counter/word_counter.py")
 bulk_rename = load_module("bulk_rename", ROOT / "tools/files/bulk-rename/bulk_rename.py")
 duplicate_finder = load_module("duplicate_finder", ROOT / "tools/files/duplicate-finder/duplicate_finder.py")
 password_strength = load_module("password_strength", ROOT / "tools/security/password-strength/password_strength.py")
@@ -283,6 +284,24 @@ class BulkRenameTest(unittest.TestCase):
             self.assertEqual(len(skipped), 1)
             self.assertEqual((folder / "photo_1.jpg").read_text(encoding="utf-8"), "old")
             self.assertTrue((folder / "photo_2.jpg").exists())
+
+
+class WordCounterTest(unittest.TestCase):
+    SAMPLE = "Hello world. This is a test!\n\nSecond paragraph here? Yes it is."
+
+    def test_counts(self):
+        stats = word_counter.analyze_text(self.SAMPLE)
+        self.assertEqual(stats["words"], 12)
+        self.assertEqual(stats["sentences"], 4)
+        self.assertEqual(stats["paragraphs"], 2)
+        self.assertEqual(stats["lines"], 3)
+        self.assertEqual(stats["characters"], len(self.SAMPLE))
+        self.assertLess(stats["characters_no_spaces"], stats["characters"])
+
+    def test_empty_and_reading_time(self):
+        self.assertEqual(word_counter.analyze_text("")["words"], 0)
+        big = "word " * 400
+        self.assertEqual(word_counter.analyze_text(big)["reading_minutes"], 2.0)
 
 if __name__ == "__main__":
     unittest.main()
