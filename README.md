@@ -13,7 +13,7 @@ A growing collection of small, focused utilities I build and use while learning 
 | Data | `tools/data/` | JSON Pretty, CSV to JSON, Base64 Tool, JSON Diff |
 | Security | `tools/security/` | Password Generator, Hash Checker, Password Strength Checker |
 | Files | `tools/files/` | File Organizer, Duplicate Finder, Bulk Rename |
-| Documentation | `tools/docs/` | Markdown TOC, Word Counter |
+| Documentation | `tools/docs/` | Markdown TOC, Word Counter, Markdown Link Checker |
 | Examples | `tools/examples/` | Hello example |
 
 ---
@@ -152,6 +152,16 @@ python3 tools/docs/word-counter/word_counter.py essay.md --json
 
 Details: [tools/docs/word-counter/README.md](tools/docs/word-counter/README.md)
 
+### Markdown Link Checker — `tools/docs/markdown-link-checker/`
+
+Find links to local files that no longer exist in a Markdown file, ignoring external URLs and in-page anchors, with a script-friendly exit code.
+
+```bash
+python3 tools/docs/markdown-link-checker/markdown_link_checker.py README.md
+```
+
+Details: [tools/docs/markdown-link-checker/README.md](tools/docs/markdown-link-checker/README.md)
+
 ---
 
 ## Examples
@@ -203,6 +213,7 @@ dev-toolkit/
 |   |   `-- file-organizer/
 |   |-- docs/            # documentation helpers
 |   |   |-- word-counter/
+|   |   |-- markdown-link-checker/
 |   |   `-- markdown-toc/
 |   `-- examples/        # small starter examples
 |       `-- hello.py
