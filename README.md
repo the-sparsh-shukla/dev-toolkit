@@ -10,7 +10,7 @@ A growing collection of small, focused utilities I build and use while learning 
 
 | Category | Folder | Tools |
 | --- | --- | --- |
-| Data | `tools/data/` | JSON Pretty, CSV to JSON |
+| Data | `tools/data/` | JSON Pretty, CSV to JSON, Base64 Tool |
 | Security | `tools/security/` | Password Generator |
 | Files | `tools/files/` | File Organizer |
 | Documentation | `tools/docs/` | Markdown TOC |
@@ -39,6 +39,16 @@ python3 tools/data/csv-to-json/csv_to_json.py people.csv --indent 2
 ```
 
 Details: [tools/data/csv-to-json/README.md](tools/data/csv-to-json/README.md)
+
+### Base64 Tool — `tools/data/base64-tool/`
+
+Encode or decode Base64 text, with a URL-safe alphabet option, from an argument, file, or stdin.
+
+```bash
+python3 tools/data/base64-tool/base64_tool.py encode "hello world"
+```
+
+Details: [tools/data/base64-tool/README.md](tools/data/base64-tool/README.md)
 
 ---
 
@@ -119,6 +129,7 @@ python3 -m unittest discover -s tests -v
 dev-toolkit/
 |-- tools/
 |   |-- data/            # data-format utilities
+|   |   |-- base64-tool/
 |   |   |-- csv-to-json/
 |   |   `-- json-pretty/
 |   |-- security/        # password and access helpers
