@@ -39,6 +39,7 @@ hash_checker = load_module("hash_checker", ROOT / "tools/security/hash-checker/h
 json_diff = load_module("json_diff", ROOT / "tools/data/json-diff/json_diff.py")
 base64_tool = load_module("base64_tool", ROOT / "tools/data/base64-tool/base64_tool.py")
 csv_to_json = load_module("csv_to_json", ROOT / "tools/data/csv-to-json/csv_to_json.py")
+color_converter = load_module("color_converter", ROOT / "tools" / "data" / "color-converter" / "color_converter.py")
 json_to_csv = load_module("json_to_csv", ROOT / "tools" / "data" / "json-to-csv" / "json_to_csv.py")
 
 
@@ -357,6 +358,23 @@ class JsonToCsvTest(unittest.TestCase):
         with self.assertRaises(ValueError): json_to_csv.convert_json_to_csv("[1, 2]")
         with self.assertRaises(ValueError): json_to_csv.convert_json_to_csv("{not json")
         with self.assertRaises(ValueError): json_to_csv.convert_json_to_csv("[]", delimiter="::")
+
+
+class ColorConverterTest(unittest.TestCase):
+    def test_hex_rgb_roundtrip(self):
+        self.assertEqual(color_converter.parse_hex("#ff8000"), (255, 128, 0))
+        self.assertEqual(color_converter.parse_hex("f80"), (255, 136, 0))
+        self.assertEqual(color_converter.rgb_to_hex(255, 128, 0), "#ff8000")
+
+    def test_hsl_conversions(self):
+        self.assertEqual(color_converter.rgb_to_hsl(255, 128, 0), (30, 100, 50))
+        self.assertEqual(color_converter.hsl_to_rgb(30, 100, 50), (255, 128, 0))
+        self.assertEqual(color_converter.convert_color("hsl(30, 100%, 50%)", "rgb"), "rgb(255, 128, 0)")
+
+    def test_invalid_colors_raise(self):
+        with self.assertRaises(ValueError): color_converter.parse_hex("#gg0000")
+        with self.assertRaises(ValueError): color_converter.rgb_to_hex(256, 0, 0)
+        with self.assertRaises(ValueError): color_converter.convert_color("nope", "hex")
 
 
 if __name__ == "__main__":
