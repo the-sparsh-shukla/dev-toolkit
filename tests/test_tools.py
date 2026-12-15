@@ -39,6 +39,7 @@ hash_checker = load_module("hash_checker", ROOT / "tools/security/hash-checker/h
 json_diff = load_module("json_diff", ROOT / "tools/data/json-diff/json_diff.py")
 base64_tool = load_module("base64_tool", ROOT / "tools/data/base64-tool/base64_tool.py")
 csv_to_json = load_module("csv_to_json", ROOT / "tools/data/csv-to-json/csv_to_json.py")
+base_converter = load_module("base_converter", ROOT / "tools" / "data" / "number-base-converter" / "base_converter.py")
 color_converter = load_module("color_converter", ROOT / "tools" / "data" / "color-converter" / "color_converter.py")
 json_to_csv = load_module("json_to_csv", ROOT / "tools" / "data" / "json-to-csv" / "json_to_csv.py")
 
@@ -375,6 +376,24 @@ class ColorConverterTest(unittest.TestCase):
         with self.assertRaises(ValueError): color_converter.parse_hex("#gg0000")
         with self.assertRaises(ValueError): color_converter.rgb_to_hex(256, 0, 0)
         with self.assertRaises(ValueError): color_converter.convert_color("nope", "hex")
+
+
+class BaseConverterTest(unittest.TestCase):
+    def test_common_conversions(self):
+        self.assertEqual(base_converter.convert_base("255", 10, 16), "FF")
+        self.assertEqual(base_converter.convert_base("FF", 16, 2), "11111111")
+        self.assertEqual(base_converter.convert_base("1010", 2, 10), "10")
+        self.assertEqual(base_converter.convert_base("777", 8, 10), "511")
+
+    def test_zero_negative_and_separators(self):
+        self.assertEqual(base_converter.convert_base("0", 10, 2), "0")
+        self.assertEqual(base_converter.convert_base("-10", 10, 16), "-A")
+        self.assertEqual(base_converter.convert_base("1_000", 10, 10), "1000")
+
+    def test_invalid_inputs_raise(self):
+        with self.assertRaises(ValueError): base_converter.convert_base("12", 2, 10)
+        with self.assertRaises(ValueError): base_converter.convert_base("10", 1, 10)
+        with self.assertRaises(ValueError): base_converter.convert_base("", 10, 16)
 
 
 if __name__ == "__main__":
