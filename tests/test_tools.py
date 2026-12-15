@@ -39,6 +39,7 @@ hash_checker = load_module("hash_checker", ROOT / "tools/security/hash-checker/h
 json_diff = load_module("json_diff", ROOT / "tools/data/json-diff/json_diff.py")
 base64_tool = load_module("base64_tool", ROOT / "tools/data/base64-tool/base64_tool.py")
 csv_to_json = load_module("csv_to_json", ROOT / "tools/data/csv-to-json/csv_to_json.py")
+text_search = load_module("text_search", ROOT / "tools" / "files" / "text-search" / "text_search.py")
 extension_stats = load_module("extension_stats", ROOT / "tools" / "files" / "extension-stats" / "extension_stats.py")
 folder_size = load_module("folder_size", ROOT / "tools" / "files" / "folder-size-reporter" / "folder_size.py")
 uuid_generator = load_module("uuid_generator", ROOT / "tools" / "security" / "uuid-generator" / "uuid_generator.py")
@@ -473,6 +474,24 @@ class ExtensionStatsTest(unittest.TestCase):
         rows = [{"extension": "a", "count": 9, "total_bytes": 10}, {"extension": "b", "count": 1, "total_bytes": 999}]
         self.assertEqual(extension_stats.sort_stats(rows, "size")[0]["extension"], "b")
         with self.assertRaises(ValueError): extension_stats.extension_stats("no-such-path-xyz")
+
+
+class TextSearchTest(unittest.TestCase):
+    def test_finds_matching_lines(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "a.md").write_text("hello\nTODO fix this\nbye\n")
+            (root / "b.py").write_text("todo in code\n")
+            hits = text_search.search_text(root, "TODO", ignore_case=True, extensions=["md"])
+            self.assertEqual(len(hits), 1)
+            self.assertEqual(hits[0]["line_number"], 2)
+
+    def test_case_sensitive_and_errors(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td); (root / "a.txt").write_text("Hello\nhello\n")
+            self.assertEqual(len(text_search.search_text(root, "hello")), 1)
+            with self.assertRaises(ValueError): text_search.search_text(root, "")
+            with self.assertRaises(ValueError): text_search.search_text("no-such-path-xyz", "x")
 
 
 if __name__ == "__main__":
