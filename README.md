@@ -10,7 +10,7 @@ A growing collection of small, focused utilities I build and use while learning 
 
 | Category | Folder | Tools |
 | --- | --- | --- |
-| Data | `tools/data/` | JSON Pretty, CSV to JSON, Base64 Tool, JSON Diff, JSON to CSV, Color Converter, Number Base Converter, JWT Decoder, Timestamp Converter, Semver Tool |
+| Data | `tools/data/` | JSON Pretty, CSV to JSON, Base64 Tool, JSON Diff, JSON to CSV, Color Converter, Number Base Converter, JWT Decoder, Timestamp Converter, Semver Tool, Subnet Calculator |
 | Security | `tools/security/` | Password Generator, Hash Checker, Password Strength Checker, UUID Generator |
 | Files | `tools/files/` | File Organizer, Duplicate Finder, Bulk Rename, Folder Size Reporter, Extension Stats, Text Search |
 | Documentation | `tools/docs/` | Markdown TOC, Word Counter, Markdown Link Checker, Text Diff, HTML to Text |
@@ -122,6 +122,17 @@ python3 tools/data/semver-tool/semver_tool.py compare 1.2.3 1.10.0
 ```
 
 Details: [tools/data/semver-tool/README.md](tools/data/semver-tool/README.md)
+
+
+### Subnet Calculator — `tools/data/subnet-calculator/`
+
+Work out network, broadcast, netmask, and usable host range for an IPv4 CIDR address, with JSON output for scripts.
+
+```bash
+python3 tools/data/subnet-calculator/subnet_calculator.py 192.168.1.10/24
+```
+
+Details: [tools/data/subnet-calculator/README.md](tools/data/subnet-calculator/README.md)
 
 ---
 
@@ -355,6 +366,7 @@ dev-toolkit/
 |   |   |-- jwt-decoder/
 |   |   |-- timestamp-converter/
 |   |   |-- semver-tool/
+|   |   |-- subnet-calculator/
 |   |   `-- json-pretty/
 |   |-- security/        # password and access helpers
 |   |   |-- hash-checker/

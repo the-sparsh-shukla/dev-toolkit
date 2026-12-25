@@ -52,6 +52,7 @@ color_converter = load_module("color_converter", ROOT / "tools" / "data" / "colo
 json_to_csv = load_module("json_to_csv", ROOT / "tools" / "data" / "json-to-csv" / "json_to_csv.py")
 timestamp_converter = load_module("timestamp_converter", ROOT / "tools" / "data" / "timestamp-converter" / "timestamp_converter.py")
 semver_tool = load_module("semver_tool", ROOT / "tools" / "data" / "semver-tool" / "semver_tool.py")
+subnet_calculator = load_module("subnet_calculator", ROOT / "tools" / "data" / "subnet-calculator" / "subnet_calculator.py")
 
 
 class JsonPrettyTest(unittest.TestCase):
@@ -586,6 +587,31 @@ class SemverToolTest(unittest.TestCase):
     def test_invalid_versions_raise(self):
         for bad in ["1.2", "1.02.3", "1.2.3-", "1.2.3-alpha..1", "1.2.3-alpha.01", "a.b.c", "", "1.2.-3"]:
             with self.assertRaises(ValueError, msg=bad): semver_tool.parse_version(bad)
+
+
+class SubnetCalculatorTest(unittest.TestCase):
+    def test_slash24_with_host_bits(self):
+        info = subnet_calculator.subnet_info("192.168.1.10/24")
+        self.assertEqual(info["network"], "192.168.1.0/24")
+        self.assertEqual(info["broadcast"], "192.168.1.255")
+        self.assertEqual(info["netmask"], "255.255.255.0")
+        self.assertEqual(info["wildcard_mask"], "0.0.0.255")
+        self.assertEqual(info["first_host"], "192.168.1.1")
+        self.assertEqual(info["last_host"], "192.168.1.254")
+        self.assertEqual(info["total_addresses"], 256)
+        self.assertEqual(info["usable_hosts"], 254)
+
+    def test_small_blocks_and_exact_prefixes(self):
+        info = subnet_calculator.subnet_info("10.0.0.0/30")
+        self.assertEqual((info["usable_hosts"], info["first_host"], info["last_host"]), (2, "10.0.0.1", "10.0.0.2"))
+        info = subnet_calculator.subnet_info("10.0.0.0/31")
+        self.assertEqual((info["usable_hosts"], info["first_host"], info["last_host"]), (2, "10.0.0.0", "10.0.0.1"))
+        info = subnet_calculator.subnet_info("8.8.8.8")
+        self.assertEqual((info["prefix"], info["usable_hosts"], info["broadcast"]), (32, 1, "8.8.8.8"))
+
+    def test_invalid_input_raises(self):
+        for bad in ["999.1.1.1/24", "192.168.1.0/33", "::1/128", "not-an-ip", ""]:
+            with self.assertRaises(ValueError, msg=bad): subnet_calculator.subnet_info(bad)
 
 if __name__ == "__main__":
     unittest.main()
