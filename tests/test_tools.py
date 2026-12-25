@@ -51,6 +51,7 @@ base_converter = load_module("base_converter", ROOT / "tools" / "data" / "number
 color_converter = load_module("color_converter", ROOT / "tools" / "data" / "color-converter" / "color_converter.py")
 json_to_csv = load_module("json_to_csv", ROOT / "tools" / "data" / "json-to-csv" / "json_to_csv.py")
 timestamp_converter = load_module("timestamp_converter", ROOT / "tools" / "data" / "timestamp-converter" / "timestamp_converter.py")
+semver_tool = load_module("semver_tool", ROOT / "tools" / "data" / "semver-tool" / "semver_tool.py")
 
 
 class JsonPrettyTest(unittest.TestCase):
@@ -557,6 +558,34 @@ class TimestampConverterTest(unittest.TestCase):
         with self.assertRaises(ValueError): timestamp_converter.iso_to_epoch("not a date")
         with self.assertRaises(ValueError): timestamp_converter.iso_to_epoch("")
         with self.assertRaises(ValueError): timestamp_converter.epoch_to_iso("soon")
+
+
+class SemverToolTest(unittest.TestCase):
+    def test_parse_v_prefix_and_metadata(self):
+        v = semver_tool.parse_version("v1.2.3-rc.1+build.5")
+        self.assertEqual((v.major, v.minor, v.patch), (1, 2, 3))
+        self.assertEqual(v.prerelease, ("rc", 1))
+        self.assertEqual(str(v), "1.2.3-rc.1+build.5")
+
+    def test_spec_precedence_chain(self):
+        chain = ["1.0.0-alpha", "1.0.0-alpha.1", "1.0.0-alpha.beta", "1.0.0-beta", "1.0.0-beta.2", "1.0.0-beta.11", "1.0.0-rc.1", "1.0.0"]
+        for lower, higher in zip(chain, chain[1:]):
+            self.assertEqual(semver_tool.compare_versions(lower, higher), -1, f"{lower} < {higher}")
+            self.assertEqual(semver_tool.compare_versions(higher, lower), 1)
+
+    def test_numeric_core_and_build_ignored(self):
+        self.assertEqual(semver_tool.compare_versions("1.9.0", "1.10.0"), -1)
+        self.assertEqual(semver_tool.compare_versions("1.0.0+2013", "1.0.0+2014"), 0)
+
+    def test_bump_resets_lower_parts(self):
+        self.assertEqual(semver_tool.bump_version("1.2.3", "major"), "2.0.0")
+        self.assertEqual(semver_tool.bump_version("1.2.3", "minor"), "1.3.0")
+        self.assertEqual(semver_tool.bump_version("1.2.3-rc.1+99", "patch"), "1.2.4")
+        with self.assertRaises(ValueError): semver_tool.bump_version("1.2.3", "huge")
+
+    def test_invalid_versions_raise(self):
+        for bad in ["1.2", "1.02.3", "1.2.3-", "1.2.3-alpha..1", "1.2.3-alpha.01", "a.b.c", "", "1.2.-3"]:
+            with self.assertRaises(ValueError, msg=bad): semver_tool.parse_version(bad)
 
 if __name__ == "__main__":
     unittest.main()
