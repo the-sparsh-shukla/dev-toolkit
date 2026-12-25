@@ -13,7 +13,7 @@ A growing collection of small, focused utilities I build and use while learning 
 | Data | `tools/data/` | JSON Pretty, CSV to JSON, Base64 Tool, JSON Diff, JSON to CSV, Color Converter, Number Base Converter, JWT Decoder, Timestamp Converter, Semver Tool, Subnet Calculator, URL Codec |
 | Security | `tools/security/` | Password Generator, Hash Checker, Password Strength Checker, UUID Generator |
 | Files | `tools/files/` | File Organizer, Duplicate Finder, Bulk Rename, Folder Size Reporter, Extension Stats, Text Search |
-| Documentation | `tools/docs/` | Markdown TOC, Word Counter, Markdown Link Checker, Text Diff, HTML to Text |
+| Documentation | `tools/docs/` | Markdown TOC, Word Counter, Markdown Link Checker, Text Diff, HTML to Text, Markdown Table Formatter |
 | Text | `tools/text/` | Case Converter, Slugify, Sort Lines |
 | Examples | `tools/examples/` | Hello example |
 
@@ -307,6 +307,17 @@ python3 tools/docs/html-to-text/html_to_text.py page.html
 
 Details: [tools/docs/html-to-text/README.md](tools/docs/html-to-text/README.md)
 
+
+### Markdown Table Formatter — `tools/docs/markdown-table-formatter/`
+
+Turn CSV or TSV into an aligned Markdown table with escaped pipes and padded rows, ready to paste into a README.
+
+```bash
+python3 tools/docs/markdown-table-formatter/markdown_table_formatter.py people.csv
+```
+
+Details: [tools/docs/markdown-table-formatter/README.md](tools/docs/markdown-table-formatter/README.md)
+
 ---
 
 ## Text tools
@@ -408,6 +419,7 @@ dev-toolkit/
 |   |   |-- markdown-toc/
 |   |   |-- text-diff/
 |   |   |-- html-to-text/
+|   |   |-- markdown-table-formatter/
 |   |   `-- word-counter/
 |   |-- text/            # text utilities
 |   |   |-- slugify/
