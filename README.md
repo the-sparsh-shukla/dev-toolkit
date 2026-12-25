@@ -10,7 +10,7 @@ A growing collection of small, focused utilities I build and use while learning 
 
 | Category | Folder | Tools |
 | --- | --- | --- |
-| Data | `tools/data/` | JSON Pretty, CSV to JSON, Base64 Tool, JSON Diff, JSON to CSV, Color Converter, Number Base Converter, JWT Decoder, Timestamp Converter |
+| Data | `tools/data/` | JSON Pretty, CSV to JSON, Base64 Tool, JSON Diff, JSON to CSV, Color Converter, Number Base Converter, JWT Decoder, Timestamp Converter, Semver Tool |
 | Security | `tools/security/` | Password Generator, Hash Checker, Password Strength Checker, UUID Generator |
 | Files | `tools/files/` | File Organizer, Duplicate Finder, Bulk Rename, Folder Size Reporter, Extension Stats, Text Search |
 | Documentation | `tools/docs/` | Markdown TOC, Word Counter, Markdown Link Checker, Text Diff, HTML to Text |
@@ -111,6 +111,17 @@ python3 tools/data/timestamp-converter/timestamp_converter.py 1700000000
 ```
 
 Details: [tools/data/timestamp-converter/README.md](tools/data/timestamp-converter/README.md)
+
+
+### Semver Tool — `tools/data/semver-tool/`
+
+Parse, compare, and bump semantic versions per the spec — prerelease ordering included, build metadata ignored.
+
+```bash
+python3 tools/data/semver-tool/semver_tool.py compare 1.2.3 1.10.0
+```
+
+Details: [tools/data/semver-tool/README.md](tools/data/semver-tool/README.md)
 
 ---
 
@@ -343,6 +354,7 @@ dev-toolkit/
 |   |   |-- number-base-converter/
 |   |   |-- jwt-decoder/
 |   |   |-- timestamp-converter/
+|   |   |-- semver-tool/
 |   |   `-- json-pretty/
 |   |-- security/        # password and access helpers
 |   |   |-- hash-checker/
