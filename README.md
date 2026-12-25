@@ -10,7 +10,7 @@ A growing collection of small, focused utilities I build and use while learning 
 
 | Category | Folder | Tools |
 | --- | --- | --- |
-| Data | `tools/data/` | JSON Pretty, CSV to JSON, Base64 Tool, JSON Diff, JSON to CSV, Color Converter, Number Base Converter, JWT Decoder, Timestamp Converter, Semver Tool, Subnet Calculator |
+| Data | `tools/data/` | JSON Pretty, CSV to JSON, Base64 Tool, JSON Diff, JSON to CSV, Color Converter, Number Base Converter, JWT Decoder, Timestamp Converter, Semver Tool, Subnet Calculator, URL Codec |
 | Security | `tools/security/` | Password Generator, Hash Checker, Password Strength Checker, UUID Generator |
 | Files | `tools/files/` | File Organizer, Duplicate Finder, Bulk Rename, Folder Size Reporter, Extension Stats, Text Search |
 | Documentation | `tools/docs/` | Markdown TOC, Word Counter, Markdown Link Checker, Text Diff, HTML to Text |
@@ -133,6 +133,17 @@ python3 tools/data/subnet-calculator/subnet_calculator.py 192.168.1.10/24
 ```
 
 Details: [tools/data/subnet-calculator/README.md](tools/data/subnet-calculator/README.md)
+
+
+### URL Codec — `tools/data/url-codec/`
+
+Percent-encode/decode URL components with strict error checking, and convert query strings to and from JSON.
+
+```bash
+python3 tools/data/url-codec/url_codec.py parse "tag=dev&tag=cli&q=hello+world"
+```
+
+Details: [tools/data/url-codec/README.md](tools/data/url-codec/README.md)
 
 ---
 
@@ -367,6 +378,7 @@ dev-toolkit/
 |   |   |-- timestamp-converter/
 |   |   |-- semver-tool/
 |   |   |-- subnet-calculator/
+|   |   |-- url-codec/
 |   |   `-- json-pretty/
 |   |-- security/        # password and access helpers
 |   |   |-- hash-checker/
