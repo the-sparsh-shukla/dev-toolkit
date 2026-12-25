@@ -12,7 +12,7 @@ A growing collection of small, focused utilities I build and use while learning 
 | --- | --- | --- |
 | Data | `tools/data/` | JSON Pretty, CSV to JSON, Base64 Tool, JSON Diff, JSON to CSV, Color Converter, Number Base Converter, JWT Decoder, Timestamp Converter, Semver Tool, Subnet Calculator, URL Codec |
 | Security | `tools/security/` | Password Generator, Hash Checker, Password Strength Checker, UUID Generator |
-| Files | `tools/files/` | File Organizer, Duplicate Finder, Bulk Rename, Folder Size Reporter, Extension Stats, Text Search |
+| Files | `tools/files/` | File Organizer, Duplicate Finder, Bulk Rename, Folder Size Reporter, Extension Stats, Text Search, Log Summarizer |
 | Documentation | `tools/docs/` | Markdown TOC, Word Counter, Markdown Link Checker, Text Diff, HTML to Text, Markdown Table Formatter |
 | Text | `tools/text/` | Case Converter, Slugify, Sort Lines |
 | Examples | `tools/examples/` | Hello example |
@@ -253,6 +253,17 @@ python3 tools/files/text-search/text_search.py "TODO" . --ext md,py
 
 Details: [tools/files/text-search/README.md](tools/files/text-search/README.md)
 
+
+### Log Summarizer — `tools/files/log-summarizer/`
+
+Summarize an Apache/Nginx access log: status classes, methods, bytes sent, and the busiest paths and IPs.
+
+```bash
+python3 tools/files/log-summarizer/log_summarizer.py access.log --top 10
+```
+
+Details: [tools/files/log-summarizer/README.md](tools/files/log-summarizer/README.md)
+
 ---
 
 ## Documentation tools
@@ -413,6 +424,7 @@ dev-toolkit/
 |   |   |-- folder-size-reporter/
 |   |   |-- extension-stats/
 |   |   |-- text-search/
+|   |   |-- log-summarizer/
 |   |   `-- file-organizer/
 |   |-- docs/            # documentation helpers
 |   |   |-- markdown-link-checker/
