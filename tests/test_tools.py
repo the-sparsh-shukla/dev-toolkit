@@ -53,6 +53,7 @@ json_to_csv = load_module("json_to_csv", ROOT / "tools" / "data" / "json-to-csv"
 timestamp_converter = load_module("timestamp_converter", ROOT / "tools" / "data" / "timestamp-converter" / "timestamp_converter.py")
 semver_tool = load_module("semver_tool", ROOT / "tools" / "data" / "semver-tool" / "semver_tool.py")
 subnet_calculator = load_module("subnet_calculator", ROOT / "tools" / "data" / "subnet-calculator" / "subnet_calculator.py")
+url_codec = load_module("url_codec", ROOT / "tools" / "data" / "url-codec" / "url_codec.py")
 
 
 class JsonPrettyTest(unittest.TestCase):
@@ -612,6 +613,29 @@ class SubnetCalculatorTest(unittest.TestCase):
     def test_invalid_input_raises(self):
         for bad in ["999.1.1.1/24", "192.168.1.0/33", "::1/128", "not-an-ip", ""]:
             with self.assertRaises(ValueError, msg=bad): subnet_calculator.subnet_info(bad)
+
+
+class UrlCodecTest(unittest.TestCase):
+    def test_encode_component_and_unicode(self):
+        self.assertEqual(url_codec.encode_component("a b/c?d=e&f"), "a%20b%2Fc%3Fd%3De%26f")
+        self.assertEqual(url_codec.encode_component("\u2603"), "%E2%98%83")
+        self.assertEqual(url_codec.encode_component("a/b", safe="/"), "a/b")
+
+    def test_decode_roundtrip_and_plus(self):
+        self.assertEqual(url_codec.decode_component("a%20b%2Fc"), "a b/c")
+        self.assertEqual(url_codec.decode_component("a+b"), "a+b")
+        self.assertEqual(url_codec.decode_component("a+b", plus_as_space=True), "a b")
+
+    def test_decode_rejects_malformed_input(self):
+        for bad in ["%zz", "%2", "100%", "%FF"]:
+            with self.assertRaises(ValueError, msg=bad): url_codec.decode_component(bad)
+
+    def test_parse_and_build_query_roundtrip(self):
+        parsed = url_codec.parse_query("?tag=dev&tag=cli&q=hello+world&empty=&flag")
+        self.assertEqual(parsed, {"tag": ["dev", "cli"], "q": ["hello world"], "empty": [""], "flag": [""]})
+        built = url_codec.build_query({"tag": ["dev", "cli"], "q": "hello world"})
+        self.assertEqual(built, "tag=dev&tag=cli&q=hello+world")
+        self.assertEqual(url_codec.parse_query(built)["tag"], ["dev", "cli"])
 
 if __name__ == "__main__":
     unittest.main()
