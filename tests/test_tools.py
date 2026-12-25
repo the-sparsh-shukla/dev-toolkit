@@ -57,6 +57,7 @@ timestamp_converter = load_module("timestamp_converter", ROOT / "tools" / "data"
 semver_tool = load_module("semver_tool", ROOT / "tools" / "data" / "semver-tool" / "semver_tool.py")
 subnet_calculator = load_module("subnet_calculator", ROOT / "tools" / "data" / "subnet-calculator" / "subnet_calculator.py")
 url_codec = load_module("url_codec", ROOT / "tools" / "data" / "url-codec" / "url_codec.py")
+cron_explainer = load_module("cron_explainer", ROOT / "tools" / "data" / "cron-explainer" / "cron_explainer.py")
 
 
 class JsonPrettyTest(unittest.TestCase):
@@ -722,6 +723,40 @@ class LogSummarizerTest(unittest.TestCase):
         self.assertEqual([e["path"] for e in log_summarizer.summarize(text)["top_paths"]], ["/a", "/b"])
         self.assertEqual(log_summarizer.summarize("")["lines"], 0)
         with self.assertRaises(ValueError): log_summarizer.summarize("", top=0)
+
+
+class CronExplainerTest(unittest.TestCase):
+    def test_step_next_runs(self):
+        from datetime import datetime as dt
+        runs = cron_explainer.next_runs("*/15 * * * *", dt(2026, 1, 1, 0, 7), 3)
+        self.assertEqual(runs, [dt(2026, 1, 1, 0, 15), dt(2026, 1, 1, 0, 30), dt(2026, 1, 1, 0, 45)])
+
+    def test_weekday_names_and_sunday_aliases(self):
+        from datetime import datetime as dt
+        # 2026-01-03 is a Saturday, so the next weekday 09:00 is Monday 2026-01-05.
+        runs = cron_explainer.next_runs("0 9 * * MON-FRI", dt(2026, 1, 3, 10, 0), 2)
+        self.assertEqual(runs, [dt(2026, 1, 5, 9, 0), dt(2026, 1, 6, 9, 0)])
+        sunday = cron_explainer.next_runs("0 9 * * 7", dt(2026, 1, 3, 10, 0), 1)
+        self.assertEqual(sunday, [dt(2026, 1, 4, 9, 0)])
+        lower = cron_explainer.next_runs("0 9 * * mon", dt(2026, 1, 3, 10, 0), 1)
+        self.assertEqual(lower, [dt(2026, 1, 5, 9, 0)])
+
+    def test_dom_dow_or_semantics_and_leap_day(self):
+        from datetime import datetime as dt
+        runs = cron_explainer.next_runs("0 12 15 * MON", dt(2026, 1, 4, 0, 0), 2)
+        self.assertEqual(runs, [dt(2026, 1, 5, 12, 0), dt(2026, 1, 12, 12, 0)])
+        leap = cron_explainer.next_runs("0 0 29 2 *", dt(2025, 1, 1), 1)
+        self.assertEqual(leap, [dt(2028, 2, 29, 0, 0)])
+
+    def test_describe(self):
+        self.assertIn("09:00", cron_explainer.describe("0 9 * * MON-FRI"))
+        self.assertIn("Mon", cron_explainer.describe("0 9 * * MON-FRI"))
+        self.assertIn("every 15 minutes", cron_explainer.describe("*/15 * * * *"))
+        self.assertIn("either match", cron_explainer.describe("0 12 15 * MON"))
+
+    def test_invalid_expressions_raise(self):
+        for bad in ["61 * * * *", "* * * *", "* * * * * *", "0 9 * FOO *", "0 9 32 * *", "*/0 * * * *", "5-2 * * * *", ""]:
+            with self.assertRaises(ValueError, msg=bad): cron_explainer.parse_expression(bad)
 
 if __name__ == "__main__":
     unittest.main()
