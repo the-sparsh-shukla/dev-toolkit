@@ -45,6 +45,7 @@ html_to_text = load_module("html_to_text", ROOT / "tools" / "docs" / "html-to-te
 markdown_table_formatter = load_module("markdown_table_formatter", ROOT / "tools" / "docs" / "markdown-table-formatter" / "markdown_table_formatter.py")
 text_diff = load_module("text_diff", ROOT / "tools" / "docs" / "text-diff" / "text_diff.py")
 text_search = load_module("text_search", ROOT / "tools" / "files" / "text-search" / "text_search.py")
+log_summarizer = load_module("log_summarizer", ROOT / "tools" / "files" / "log-summarizer" / "log_summarizer.py")
 extension_stats = load_module("extension_stats", ROOT / "tools" / "files" / "extension-stats" / "extension_stats.py")
 folder_size = load_module("folder_size", ROOT / "tools" / "files" / "folder-size-reporter" / "folder_size.py")
 uuid_generator = load_module("uuid_generator", ROOT / "tools" / "security" / "uuid-generator" / "uuid_generator.py")
@@ -683,6 +684,44 @@ class MarkdownTableFormatterTest(unittest.TestCase):
     def test_empty_input_raises(self):
         with self.assertRaises(ValueError): markdown_table_formatter.format_table([])
         with self.assertRaises(ValueError): markdown_table_formatter.from_delimited("\n\n")
+
+
+class LogSummarizerTest(unittest.TestCase):
+    SAMPLE = (
+        '203.0.113.7 - - [10/Oct/2026:13:55:36 +0530] "GET /index.html HTTP/1.1" 200 1024\n'
+        '203.0.113.7 - - [10/Oct/2026:13:55:40 +0530] "GET /index.html HTTP/1.1" 200 512\n'
+        '198.51.100.3 - - [10/Oct/2026:13:56:01 +0530] "POST /login HTTP/1.1" 404 -\n'
+        "this line is not a log line\n"
+        "\n"
+    )
+
+    def test_parse_line_common_format(self):
+        entry = log_summarizer.parse_line('203.0.113.7 - frank [10/Oct/2026:13:55:36 +0530] "GET /a?x=1 HTTP/1.0" 200 2326')
+        self.assertEqual(entry["ip"], "203.0.113.7")
+        self.assertEqual(entry["method"], "GET")
+        self.assertEqual(entry["path"], "/a?x=1")
+        self.assertEqual(entry["status"], 200)
+        self.assertEqual(entry["bytes"], 2326)
+        self.assertIsNone(log_summarizer.parse_line("garbage"))
+
+    def test_summarize_counts_and_top(self):
+        summary = log_summarizer.summarize(self.SAMPLE)
+        self.assertEqual(summary["lines"], 4)
+        self.assertEqual(summary["parsed"], 3)
+        self.assertEqual(summary["unparsed"], 1)
+        self.assertEqual(summary["total_bytes"], 1536)
+        self.assertEqual(summary["status_classes"], {"2xx": 2, "4xx": 1})
+        self.assertEqual(summary["top_paths"][0], {"path": "/index.html", "count": 2})
+        self.assertEqual(summary["top_ips"], [{"ip": "203.0.113.7", "count": 2}, {"ip": "198.51.100.3", "count": 1}])
+
+    def test_top_ties_and_validation(self):
+        text = (
+            '1.1.1.1 - - [10/Oct/2026:00:00:00 +0000] "GET /b HTTP/1.1" 200 1\n'
+            '1.1.1.1 - - [10/Oct/2026:00:00:01 +0000] "GET /a HTTP/1.1" 200 1\n'
+        )
+        self.assertEqual([e["path"] for e in log_summarizer.summarize(text)["top_paths"]], ["/a", "/b"])
+        self.assertEqual(log_summarizer.summarize("")["lines"], 0)
+        with self.assertRaises(ValueError): log_summarizer.summarize("", top=0)
 
 if __name__ == "__main__":
     unittest.main()
