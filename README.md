@@ -10,7 +10,7 @@ A growing collection of small, focused utilities I build and use while learning 
 
 | Category | Folder | Tools |
 | --- | --- | --- |
-| Data | `tools/data/` | JSON Pretty, CSV to JSON, Base64 Tool, JSON Diff, JSON to CSV, Color Converter, Number Base Converter, JWT Decoder, Timestamp Converter, Semver Tool, Subnet Calculator, URL Codec |
+| Data | `tools/data/` | JSON Pretty, CSV to JSON, Base64 Tool, JSON Diff, JSON to CSV, Color Converter, Number Base Converter, JWT Decoder, Timestamp Converter, Semver Tool, Subnet Calculator, URL Codec, Cron Explainer |
 | Security | `tools/security/` | Password Generator, Hash Checker, Password Strength Checker, UUID Generator |
 | Files | `tools/files/` | File Organizer, Duplicate Finder, Bulk Rename, Folder Size Reporter, Extension Stats, Text Search, Log Summarizer |
 | Documentation | `tools/docs/` | Markdown TOC, Word Counter, Markdown Link Checker, Text Diff, HTML to Text, Markdown Table Formatter |
@@ -144,6 +144,17 @@ python3 tools/data/url-codec/url_codec.py parse "tag=dev&tag=cli&q=hello+world"
 ```
 
 Details: [tools/data/url-codec/README.md](tools/data/url-codec/README.md)
+
+
+### Cron Explainer — `tools/data/cron-explainer/`
+
+Explain a five-field cron expression in plain English and list its next run times, with names, ranges, lists, and steps supported.
+
+```bash
+python3 tools/data/cron-explainer/cron_explainer.py "0 9 * * MON-FRI"
+```
+
+Details: [tools/data/cron-explainer/README.md](tools/data/cron-explainer/README.md)
 
 ---
 
@@ -412,6 +423,7 @@ dev-toolkit/
 |   |   |-- semver-tool/
 |   |   |-- subnet-calculator/
 |   |   |-- url-codec/
+|   |   `-- cron-explainer/
 |   |   `-- json-pretty/
 |   |-- security/        # password and access helpers
 |   |   |-- hash-checker/
