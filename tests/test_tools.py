@@ -40,6 +40,7 @@ json_diff = load_module("json_diff", ROOT / "tools/data/json-diff/json_diff.py")
 base64_tool = load_module("base64_tool", ROOT / "tools/data/base64-tool/base64_tool.py")
 csv_to_json = load_module("csv_to_json", ROOT / "tools/data/csv-to-json/csv_to_json.py")
 slugify = load_module("slugify", ROOT / "tools" / "text" / "slugify" / "slugify.py")
+sort_lines = load_module("sort_lines", ROOT / "tools/text/sort-lines/sort_lines.py")
 html_to_text = load_module("html_to_text", ROOT / "tools" / "docs" / "html-to-text" / "html_to_text.py")
 text_diff = load_module("text_diff", ROOT / "tools" / "docs" / "text-diff" / "text_diff.py")
 text_search = load_module("text_search", ROOT / "tools" / "files" / "text-search" / "text_search.py")
@@ -636,6 +637,27 @@ class UrlCodecTest(unittest.TestCase):
         built = url_codec.build_query({"tag": ["dev", "cli"], "q": "hello world"})
         self.assertEqual(built, "tag=dev&tag=cli&q=hello+world")
         self.assertEqual(url_codec.parse_query(built)["tag"], ["dev", "cli"])
+
+
+class SortLinesTest(unittest.TestCase):
+    def test_basic_sort_and_reverse(self):
+        self.assertEqual(sort_lines.process_lines("b\na\nc\n"), "a\nb\nc\n")
+        self.assertEqual(sort_lines.process_lines("b\na\nc\n", reverse=True), "c\nb\na\n")
+
+    def test_unique_and_counts(self):
+        self.assertEqual(sort_lines.process_lines("x\nx\ny\n", unique=True), "x\ny\n")
+        counted = sort_lines.process_lines("x\nx\ny\n", counts=True)
+        self.assertEqual(counted, "2 x\n1 y\n")
+
+    def test_numeric_sort(self):
+        self.assertEqual(sort_lines.process_lines("10\n2\n1\n", numeric=True), "1\n2\n10\n")
+        self.assertEqual(sort_lines.process_lines("5\nabc\n", numeric=True), "abc\n5\n")
+
+    def test_ignore_case_unique_keeps_first_spelling(self):
+        self.assertEqual(sort_lines.process_lines("banana\nApple\napple\n", ignore_case=True, unique=True), "Apple\nbanana\n")
+
+    def test_empty_input(self):
+        self.assertEqual(sort_lines.process_lines(""), "")
 
 if __name__ == "__main__":
     unittest.main()

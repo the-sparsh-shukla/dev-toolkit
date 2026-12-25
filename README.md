@@ -14,7 +14,7 @@ A growing collection of small, focused utilities I build and use while learning 
 | Security | `tools/security/` | Password Generator, Hash Checker, Password Strength Checker, UUID Generator |
 | Files | `tools/files/` | File Organizer, Duplicate Finder, Bulk Rename, Folder Size Reporter, Extension Stats, Text Search |
 | Documentation | `tools/docs/` | Markdown TOC, Word Counter, Markdown Link Checker, Text Diff, HTML to Text |
-| Text | `tools/text/` | Case Converter, Slugify |
+| Text | `tools/text/` | Case Converter, Slugify, Sort Lines |
 | Examples | `tools/examples/` | Hello example |
 
 ---
@@ -331,6 +331,17 @@ python3 tools/text/slugify/slugify.py "My First Blog Post!"
 
 Details: [tools/text/slugify/README.md](tools/text/slugify/README.md)
 
+
+### Sort Lines — `tools/text/sort-lines/`
+
+Sort lines with optional de-duplication and per-line counts; numeric and case-insensitive modes included.
+
+```bash
+python3 tools/text/sort-lines/sort_lines.py names.txt --counts
+```
+
+Details: [tools/text/sort-lines/README.md](tools/text/sort-lines/README.md)
+
 ---
 
 ## Examples
@@ -400,6 +411,7 @@ dev-toolkit/
 |   |   `-- word-counter/
 |   |-- text/            # text utilities
 |   |   |-- slugify/
+|   |   |-- sort-lines/
 |   |   `-- case-converter/
 |   `-- examples/        # small starter examples
 |       `-- hello.py
