@@ -50,6 +50,7 @@ jwt_decoder = load_module("jwt_decoder", ROOT / "tools" / "data" / "jwt-decoder"
 base_converter = load_module("base_converter", ROOT / "tools" / "data" / "number-base-converter" / "base_converter.py")
 color_converter = load_module("color_converter", ROOT / "tools" / "data" / "color-converter" / "color_converter.py")
 json_to_csv = load_module("json_to_csv", ROOT / "tools" / "data" / "json-to-csv" / "json_to_csv.py")
+timestamp_converter = load_module("timestamp_converter", ROOT / "tools" / "data" / "timestamp-converter" / "timestamp_converter.py")
 
 
 class JsonPrettyTest(unittest.TestCase):
@@ -538,6 +539,24 @@ class SlugifyTest(unittest.TestCase):
         with self.assertRaises(ValueError): slugify.slugify("x", separator="ab")
         with self.assertRaises(ValueError): slugify.slugify("x", separator="a")
 
+
+
+class TimestampConverterTest(unittest.TestCase):
+    def test_epoch_to_iso_known_value(self):
+        self.assertEqual(timestamp_converter.epoch_to_iso(1700000000), "2023-11-14T22:13:20+00:00")
+
+    def test_iso_to_epoch_with_z_and_offset(self):
+        self.assertEqual(timestamp_converter.iso_to_epoch("1970-01-01T00:00:00Z"), 0)
+        self.assertEqual(timestamp_converter.iso_to_epoch("1970-01-01T05:30:00", offset_minutes=330), 0)
+
+    def test_roundtrip_fractional_and_timezone(self):
+        self.assertEqual(timestamp_converter.epoch_to_iso(0, offset_minutes=330), "1970-01-01T05:30:00+05:30")
+        self.assertAlmostEqual(timestamp_converter.iso_to_epoch(timestamp_converter.epoch_to_iso(1700000000.5)), 1700000000.5)
+
+    def test_invalid_inputs_raise(self):
+        with self.assertRaises(ValueError): timestamp_converter.iso_to_epoch("not a date")
+        with self.assertRaises(ValueError): timestamp_converter.iso_to_epoch("")
+        with self.assertRaises(ValueError): timestamp_converter.epoch_to_iso("soon")
 
 if __name__ == "__main__":
     unittest.main()

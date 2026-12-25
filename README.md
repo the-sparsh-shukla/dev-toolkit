@@ -10,7 +10,7 @@ A growing collection of small, focused utilities I build and use while learning 
 
 | Category | Folder | Tools |
 | --- | --- | --- |
-| Data | `tools/data/` | JSON Pretty, CSV to JSON, Base64 Tool, JSON Diff, JSON to CSV, Color Converter, Number Base Converter, JWT Decoder |
+| Data | `tools/data/` | JSON Pretty, CSV to JSON, Base64 Tool, JSON Diff, JSON to CSV, Color Converter, Number Base Converter, JWT Decoder, Timestamp Converter |
 | Security | `tools/security/` | Password Generator, Hash Checker, Password Strength Checker, UUID Generator |
 | Files | `tools/files/` | File Organizer, Duplicate Finder, Bulk Rename, Folder Size Reporter, Extension Stats, Text Search |
 | Documentation | `tools/docs/` | Markdown TOC, Word Counter, Markdown Link Checker, Text Diff, HTML to Text |
@@ -100,6 +100,17 @@ python3 tools/data/jwt-decoder/jwt_decoder.py <token>
 ```
 
 Details: [tools/data/jwt-decoder/README.md](tools/data/jwt-decoder/README.md)
+
+
+### Timestamp Converter — `tools/data/timestamp-converter/`
+
+Convert between Unix timestamps and ISO 8601 dates, with a fixed UTC offset option for naive times.
+
+```bash
+python3 tools/data/timestamp-converter/timestamp_converter.py 1700000000
+```
+
+Details: [tools/data/timestamp-converter/README.md](tools/data/timestamp-converter/README.md)
 
 ---
 
@@ -331,6 +342,7 @@ dev-toolkit/
 |   |   |-- color-converter/
 |   |   |-- number-base-converter/
 |   |   |-- jwt-decoder/
+|   |   |-- timestamp-converter/
 |   |   `-- json-pretty/
 |   |-- security/        # password and access helpers
 |   |   |-- hash-checker/
