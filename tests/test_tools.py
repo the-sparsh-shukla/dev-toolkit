@@ -42,6 +42,7 @@ csv_to_json = load_module("csv_to_json", ROOT / "tools/data/csv-to-json/csv_to_j
 slugify = load_module("slugify", ROOT / "tools" / "text" / "slugify" / "slugify.py")
 sort_lines = load_module("sort_lines", ROOT / "tools/text/sort-lines/sort_lines.py")
 html_to_text = load_module("html_to_text", ROOT / "tools" / "docs" / "html-to-text" / "html_to_text.py")
+markdown_table_formatter = load_module("markdown_table_formatter", ROOT / "tools" / "docs" / "markdown-table-formatter" / "markdown_table_formatter.py")
 text_diff = load_module("text_diff", ROOT / "tools" / "docs" / "text-diff" / "text_diff.py")
 text_search = load_module("text_search", ROOT / "tools" / "files" / "text-search" / "text_search.py")
 extension_stats = load_module("extension_stats", ROOT / "tools" / "files" / "extension-stats" / "extension_stats.py")
@@ -658,6 +659,30 @@ class SortLinesTest(unittest.TestCase):
 
     def test_empty_input(self):
         self.assertEqual(sort_lines.process_lines(""), "")
+
+
+class MarkdownTableFormatterTest(unittest.TestCase):
+    def test_aligned_table(self):
+        out = markdown_table_formatter.format_table([["Name", "Age"], ["Asha", "21"], ["Ravi", "7"]])
+        self.assertEqual(out, "| Name | Age |\n| ---- | --- |\n| Asha | 21  |\n| Ravi | 7   |")
+
+    def test_from_csv_and_tsv(self):
+        rows = markdown_table_formatter.from_delimited('name,note\n"Asha, K",ok\n')
+        self.assertEqual(rows[0], ["name", "note"])
+        self.assertEqual(rows[1][0], "Asha, K")
+        self.assertEqual(markdown_table_formatter.from_delimited("a\tb\n", delimiter="\t"), [["a", "b"]])
+
+    def test_escaping_padding_and_no_header(self):
+        out = markdown_table_formatter.format_table([["a|b"], ["x", "extra"]])
+        self.assertIn("a\\|b", out)
+        self.assertIn("extra", out)
+        generated = markdown_table_formatter.format_table([["1", "2"]], header=False)
+        self.assertIn("| Column 1 | Column 2 |", generated)
+        self.assertIn("| 1        | 2        |", generated)
+
+    def test_empty_input_raises(self):
+        with self.assertRaises(ValueError): markdown_table_formatter.format_table([])
+        with self.assertRaises(ValueError): markdown_table_formatter.from_delimited("\n\n")
 
 if __name__ == "__main__":
     unittest.main()
