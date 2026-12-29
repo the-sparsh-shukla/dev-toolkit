@@ -59,6 +59,8 @@ subnet_calculator = load_module("subnet_calculator", ROOT / "tools" / "data" / "
 url_codec = load_module("url_codec", ROOT / "tools" / "data" / "url-codec" / "url_codec.py")
 cron_explainer = load_module("cron_explainer", ROOT / "tools" / "data" / "cron-explainer" / "cron_explainer.py")
 
+toml_to_json = load_module("toml_to_json", ROOT / "tools/data/toml-to-json/toml_to_json.py")
+
 
 class JsonPrettyTest(unittest.TestCase):
     def test_pretty_prints_with_indent(self):
@@ -757,6 +759,22 @@ class CronExplainerTest(unittest.TestCase):
     def test_invalid_expressions_raise(self):
         for bad in ["61 * * * *", "* * * *", "* * * * * *", "0 9 * FOO *", "0 9 32 * *", "*/0 * * * *", "5-2 * * * *", ""]:
             with self.assertRaises(ValueError, msg=bad): cron_explainer.parse_expression(bad)
+
+
+class TomlToJsonTest(unittest.TestCase):
+    def test_parses_scalars_and_tables(self):
+        data = toml_to_json.toml_to_data('name = "toolkit"\nversion = 2\nenabled = true\n[owner]\nname = "Sparsh"\n')
+        self.assertEqual(data, {"name": "toolkit", "version": 2, "enabled": True, "owner": {"name": "Sparsh"}})
+
+    def test_convert_round_trips_through_json(self):
+        out = toml_to_json.convert('ports = [8000, 8001]\n[[items]]\nname = "a"\n[[items]]\nname = "b"\n')
+        self.assertEqual(json.loads(out), {"ports": [8000, 8001], "items": [{"name": "a"}, {"name": "b"}]})
+
+    def test_dates_become_iso_strings_and_invalid_raises(self):
+        out = toml_to_json.convert("day = 2026-12-29\n")
+        self.assertEqual(json.loads(out)["day"], "2026-12-29")
+        with self.assertRaises(ValueError):
+            toml_to_json.toml_to_data("not = [valid")
 
 if __name__ == "__main__":
     unittest.main()
