@@ -12,7 +12,7 @@ A growing collection of small, focused utilities I build and use while learning 
 | --- | --- | --- |
 | Data | `tools/data/` | JSON Pretty, CSV to JSON, Base64 Tool, JSON Diff, JSON to CSV, Color Converter, Number Base Converter, JWT Decoder, Timestamp Converter, Semver Tool, Subnet Calculator, URL Codec, Cron Explainer, TOML to JSON, Bytes Converter, Duration Tool, Roman Numerals |
 | Security | `tools/security/` | Password Generator, Hash Checker, Password Strength Checker, UUID Generator |
-| Files | `tools/files/` | File Organizer, Duplicate Finder, Bulk Rename, Folder Size Reporter, Extension Stats, Text Search, Log Summarizer, Tree Printer, Empty Finder, Checksum Manifest |
+| Files | `tools/files/` | File Organizer, Duplicate Finder, Bulk Rename, Folder Size Reporter, Extension Stats, Text Search, Log Summarizer, Tree Printer, Empty Finder, Checksum Manifest, Archive Lister |
 | Documentation | `tools/docs/` | Markdown TOC, Word Counter, Markdown Link Checker, Text Diff, HTML to Text, Markdown Table Formatter |
 | Text | `tools/text/` | Case Converter, Slugify, Sort Lines, Word Frequency |
 | Examples | `tools/examples/` | Hello example |
@@ -356,6 +356,17 @@ python3 tools/files/checksum-manifest/checksum_manifest.py verify downloads/ dow
 Details: [tools/files/checksum-manifest/README.md](tools/files/checksum-manifest/README.md)
 
 
+### Archive Lister — `tools/files/archive-lister/`
+
+List a `.zip` or `.tar*` archive's entries and uncompressed sizes without extracting it. Folders end with `/`, and a total line reports the entry count and combined size.
+
+```bash
+python3 tools/files/archive-lister/archive_lister.py release.zip
+```
+
+Details: [tools/files/archive-lister/README.md](tools/files/archive-lister/README.md)
+
+
 ---
 
 ## Documentation tools
@@ -537,6 +548,7 @@ dev-toolkit/
 |-- tree-printer/
 |-- empty-finder/
 |-- checksum-manifest/
+|-- archive-lister/
 |   |-- docs/            # documentation helpers
 |   |   |-- markdown-link-checker/
 |   |   |-- markdown-toc/

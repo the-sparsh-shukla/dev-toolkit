@@ -75,6 +75,8 @@ empty_finder = load_module("empty_finder", ROOT / "tools/files/empty-finder/empt
 
 checksum_manifest = load_module("checksum_manifest", ROOT / "tools/files/checksum-manifest/checksum_manifest.py")
 
+archive_lister = load_module("archive_lister", ROOT / "tools/files/archive-lister/archive_lister.py")
+
 
 class JsonPrettyTest(unittest.TestCase):
     def test_pretty_prints_with_indent(self):
@@ -977,6 +979,43 @@ class ChecksumManifestTest(unittest.TestCase):
             checksum_manifest.parse_manifest("just some words here\n")
         parsed = checksum_manifest.parse_manifest("# comment\n\nabc12345  file.txt\n")
         self.assertEqual(parsed, {"file.txt": "abc12345"})
+
+
+class ArchiveListerTest(unittest.TestCase):
+    def test_list_zip(self):
+        import zipfile
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "a.zip"
+            with zipfile.ZipFile(target, "w") as zf:
+                zf.writestr("docs/readme.txt", "hello")
+                zf.writestr("top.txt", "x")
+            entries = archive_lister.list_archive(target)
+            self.assertEqual(entries, [
+                {"name": "docs/readme.txt", "size": 5, "is_dir": False},
+                {"name": "top.txt", "size": 1, "is_dir": False},
+            ])
+
+    def test_list_tar_with_dir(self):
+        import io
+        import tarfile
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "a.tar.gz"
+            with tarfile.open(target, "w:gz") as tf:
+                d = tarfile.TarInfo("folder")
+                d.type = tarfile.DIRTYPE
+                tf.addfile(d)
+                data = b"1234567"
+                info = tarfile.TarInfo("folder/f.txt")
+                info.size = len(data)
+                tf.addfile(info, io.BytesIO(data))
+            entries = archive_lister.list_archive(target)
+            self.assertEqual(entries[0], {"name": "folder/", "size": 0, "is_dir": True})
+            self.assertEqual(entries[1], {"name": "folder/f.txt", "size": 7, "is_dir": False})
+            self.assertIn("2 entries", archive_lister.format_listing(entries))
+
+    def test_unsupported_extension_raises(self):
+        with self.assertRaises(ValueError):
+            archive_lister.list_archive("notes.rar")
 
 if __name__ == "__main__":
     unittest.main()
