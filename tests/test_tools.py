@@ -73,6 +73,8 @@ tree_printer = load_module("tree_printer", ROOT / "tools/files/tree-printer/tree
 
 empty_finder = load_module("empty_finder", ROOT / "tools/files/empty-finder/empty_finder.py")
 
+checksum_manifest = load_module("checksum_manifest", ROOT / "tools/files/checksum-manifest/checksum_manifest.py")
+
 
 class JsonPrettyTest(unittest.TestCase):
     def test_pretty_prints_with_indent(self):
@@ -940,6 +942,41 @@ class EmptyFinderTest(unittest.TestCase):
             self.assertEqual(empty_finder.find_empty(base, include_dirs=False)["dirs"], [])
             with self.assertRaises(ValueError):
                 empty_finder.find_empty(base / "e.txt")
+
+
+class ChecksumManifestTest(unittest.TestCase):
+    def _make(self, base):
+        (base / "a.txt").write_text("alpha")
+        (base / "sub").mkdir()
+        (base / "sub" / "b.txt").write_text("beta")
+
+    def test_build_and_verify_clean(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            self._make(base)
+            text = checksum_manifest.build_manifest(base)
+            self.assertIn("a.txt", text)
+            self.assertIn("sub/b.txt", text)
+            result = checksum_manifest.verify_manifest(base, text)
+            self.assertEqual(result, {"ok": ["a.txt", "sub/b.txt"], "changed": [], "missing": []})
+
+    def test_verify_detects_change_and_missing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            self._make(base)
+            text = checksum_manifest.build_manifest(base)
+            (base / "a.txt").write_text("tampered")
+            (base / "sub" / "b.txt").unlink()
+            result = checksum_manifest.verify_manifest(base, text)
+            self.assertEqual(result["changed"], ["a.txt"])
+            self.assertEqual(result["missing"], ["sub/b.txt"])
+            self.assertEqual(result["ok"], [])
+
+    def test_parse_rejects_garbage(self):
+        with self.assertRaises(ValueError):
+            checksum_manifest.parse_manifest("just some words here\n")
+        parsed = checksum_manifest.parse_manifest("# comment\n\nabc12345  file.txt\n")
+        self.assertEqual(parsed, {"file.txt": "abc12345"})
 
 if __name__ == "__main__":
     unittest.main()
