@@ -71,6 +71,8 @@ word_frequency = load_module("word_frequency", ROOT / "tools/text/word-frequency
 
 tree_printer = load_module("tree_printer", ROOT / "tools/files/tree-printer/tree_printer.py")
 
+empty_finder = load_module("empty_finder", ROOT / "tools/files/empty-finder/empty_finder.py")
+
 
 class JsonPrettyTest(unittest.TestCase):
     def test_pretty_prints_with_indent(self):
@@ -912,6 +914,32 @@ class TreePrinterTest(unittest.TestCase):
                 tree_printer.tree_lines(base, max_depth=0)
             with self.assertRaises(ValueError):
                 tree_printer.tree_lines(base / "b.txt")
+
+
+class EmptyFinderTest(unittest.TestCase):
+    def test_find_empty_files_and_dirs(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            (base / "empty.txt").write_text("")
+            (base / "full.txt").write_text("data")
+            (base / "blank").mkdir()
+            (base / "nested").mkdir()
+            (base / "nested" / "also_empty.log").write_text("")
+            (base / "dotonly").mkdir()
+            (base / "dotonly" / ".keep").write_text("")
+            result = empty_finder.find_empty(base)
+            self.assertEqual(result["files"], ["empty.txt", "nested/also_empty.log"])
+            self.assertEqual(result["dirs"], ["blank"])
+
+    def test_filters_and_validation(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            (base / "e.txt").write_text("")
+            (base / "d").mkdir()
+            self.assertEqual(empty_finder.find_empty(base, include_files=False)["files"], [])
+            self.assertEqual(empty_finder.find_empty(base, include_dirs=False)["dirs"], [])
+            with self.assertRaises(ValueError):
+                empty_finder.find_empty(base / "e.txt")
 
 if __name__ == "__main__":
     unittest.main()
