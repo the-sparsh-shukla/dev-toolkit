@@ -11,7 +11,7 @@ A growing collection of small, focused utilities I build and use while learning 
 | Category | Folder | Tools |
 | --- | --- | --- |
 | Data | `tools/data/` | JSON Pretty, CSV to JSON, Base64 Tool, JSON Diff, JSON to CSV, Color Converter, Number Base Converter, JWT Decoder, Timestamp Converter, Semver Tool, Subnet Calculator, URL Codec, Cron Explainer, TOML to JSON, Bytes Converter, Duration Tool, Roman Numerals, IPv6 Tool |
-| Security | `tools/security/` | Password Generator, Hash Checker, Password Strength Checker, UUID Generator |
+| Security | `tools/security/` | Password Generator, Hash Checker, Password Strength Checker, UUID Generator, Caesar Cipher |
 | Files | `tools/files/` | File Organizer, Duplicate Finder, Bulk Rename, Folder Size Reporter, Extension Stats, Text Search, Log Summarizer, Tree Printer, Empty Finder, Checksum Manifest, Archive Lister |
 | Documentation | `tools/docs/` | Markdown TOC, Word Counter, Markdown Link Checker, Text Diff, HTML to Text, Markdown Table Formatter, JSON to Markdown Table |
 | Text | `tools/text/` | Case Converter, Slugify, Sort Lines, Word Frequency |
@@ -258,6 +258,17 @@ python3 tools/security/uuid-generator/uuid_generator.py --count 3
 ```
 
 Details: [tools/security/uuid-generator/README.md](tools/security/uuid-generator/README.md)
+
+### Caesar Cipher — `tools/security/caesar-cipher/`
+
+Shift letters by a fixed amount keeping case and punctuation (`attack` +5 → `fyyfhp`), decode by shifting back, or `--brute` to print all 25 decodings. A learning toy, not real encryption.
+
+```bash
+python3 tools/security/caesar-cipher/caesar_cipher.py "attack at dawn" --shift 5
+```
+
+Details: [tools/security/caesar-cipher/README.md](tools/security/caesar-cipher/README.md)
+
 
 ---
 
@@ -561,6 +572,7 @@ dev-toolkit/
 |   |   |-- password-generator/
 |   |   |-- uuid-generator/
 |   |   `-- password-strength/
+|-- caesar-cipher/
 |   |-- files/           # folder and file helpers
 |   |   |-- bulk-rename/
 |   |   |-- duplicate-finder/
