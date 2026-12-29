@@ -81,6 +81,8 @@ ipv6_tool = load_module("ipv6_tool", ROOT / "tools/data/ipv6-tool/ipv6_tool.py")
 
 json_to_markdown_table = load_module("json_to_markdown_table", ROOT / "tools/docs/json-to-markdown-table/json_to_markdown_table.py")
 
+caesar_cipher = load_module("caesar_cipher", ROOT / "tools/security/caesar-cipher/caesar_cipher.py")
+
 
 class JsonPrettyTest(unittest.TestCase):
     def test_pretty_prints_with_indent(self):
@@ -1074,6 +1076,26 @@ class JsonToMarkdownTableTest(unittest.TestCase):
         for bad in (42, "text", [1, 2], [], {}):
             with self.assertRaises(ValueError, msg=repr(bad)):
                 json_to_markdown_table.json_to_markdown_table(bad)
+
+
+class CaesarCipherTest(unittest.TestCase):
+    def test_encode_preserves_case_and_punctuation(self):
+        self.assertEqual(caesar_cipher.caesar("attack at dawn", 5), "fyyfhp fy ifbs")
+        self.assertEqual(caesar_cipher.caesar("Hello, World! 123", 3), "Khoor, Zruog! 123")
+        self.assertEqual(caesar_cipher.caesar("xyz", 3), "abc")
+
+    def test_decode_round_trip_and_wrapping_shifts(self):
+        text = "Meet at 9, Room B2!"
+        for shift in (1, 3, 13, 25, 26, 29, -1):
+            encoded = caesar_cipher.caesar(text, shift)
+            self.assertEqual(caesar_cipher.caesar(encoded, shift, decode=True), text)
+        self.assertEqual(caesar_cipher.caesar("abc", 26), "abc")
+        self.assertEqual(caesar_cipher.caesar("abc", 0), "abc")
+
+    def test_brute_force(self):
+        results = dict(caesar_cipher.brute_force("khoor zruog"))
+        self.assertEqual(len(results), 25)
+        self.assertEqual(results[3], "hello world")
 
 if __name__ == "__main__":
     unittest.main()
