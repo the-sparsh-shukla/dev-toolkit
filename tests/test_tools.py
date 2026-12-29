@@ -83,6 +83,8 @@ json_to_markdown_table = load_module("json_to_markdown_table", ROOT / "tools/doc
 
 caesar_cipher = load_module("caesar_cipher", ROOT / "tools/security/caesar-cipher/caesar_cipher.py")
 
+unit_converter = load_module("unit_converter", ROOT / "tools/data/unit-converter/unit_converter.py")
+
 
 class JsonPrettyTest(unittest.TestCase):
     def test_pretty_prints_with_indent(self):
@@ -1096,6 +1098,28 @@ class CaesarCipherTest(unittest.TestCase):
         results = dict(caesar_cipher.brute_force("khoor zruog"))
         self.assertEqual(len(results), 25)
         self.assertEqual(results[3], "hello world")
+
+
+class UnitConverterTest(unittest.TestCase):
+    def test_length_and_mass(self):
+        self.assertAlmostEqual(unit_converter.convert(1, "mi", "km"), 1.609344)
+        self.assertAlmostEqual(unit_converter.convert(100, "cm", "m"), 1.0)
+        self.assertAlmostEqual(unit_converter.convert(1, "lb", "g"), 453.59237)
+        self.assertAlmostEqual(unit_converter.convert(1, "kg", "lb"), 2.2046226218, places=6)
+
+    def test_volume_and_temperature(self):
+        self.assertAlmostEqual(unit_converter.convert(1, "gal", "l"), 3.785411784)
+        self.assertEqual(unit_converter.convert(100, "c", "f"), 212.0)
+        self.assertEqual(unit_converter.convert(32, "f", "c"), 0.0)
+        self.assertAlmostEqual(unit_converter.convert(0, "c", "k"), 273.15)
+        self.assertAlmostEqual(unit_converter.convert(273.15, "k", "c"), 0.0)
+        self.assertAlmostEqual(unit_converter.convert(-40, "c", "f"), -40.0)
+
+    def test_case_insensitive_and_invalid(self):
+        self.assertAlmostEqual(unit_converter.convert(1, "KM", "M"), 1000.0)
+        for args in ((1, "km", "kg"), (1, "xx", "m"), (1, "m", "zz"), (1, "c", "m")):
+            with self.assertRaises(ValueError, msg=str(args)):
+                unit_converter.convert(*args)
 
 if __name__ == "__main__":
     unittest.main()
