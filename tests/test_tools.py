@@ -67,6 +67,8 @@ duration_tool = load_module("duration_tool", ROOT / "tools/data/duration-tool/du
 
 roman_numerals = load_module("roman_numerals", ROOT / "tools/data/roman-numerals/roman_numerals.py")
 
+word_frequency = load_module("word_frequency", ROOT / "tools/text/word-frequency/word_frequency.py")
+
 
 class JsonPrettyTest(unittest.TestCase):
     def test_pretty_prints_with_indent(self):
@@ -854,6 +856,26 @@ class RomanNumeralsTest(unittest.TestCase):
         for bad in ("", "IIII", "IC", "VX", "MMMM", "hello", "IIV"):
             with self.assertRaises(ValueError, msg=bad):
                 roman_numerals.from_roman(bad)
+
+
+class WordFrequencyTest(unittest.TestCase):
+    def test_counts_ignore_case_and_punctuation(self):
+        freq = word_frequency.word_frequencies("Apple, apple! BANANA banana banana.")
+        self.assertEqual(freq["apple"], 2)
+        self.assertEqual(freq["banana"], 3)
+
+    def test_top_words_ties_alphabetical(self):
+        ranked = word_frequency.top_words("b a b a c", n=3)
+        self.assertEqual(ranked, [("a", 2), ("b", 2), ("c", 1)])
+
+    def test_min_length_and_validation(self):
+        ranked = word_frequency.top_words("a bb ccc bb a ccc", n=10, min_length=2)
+        self.assertEqual(ranked, [("bb", 2), ("ccc", 2)])
+        self.assertEqual(word_frequency.top_words("", n=5), [])
+        with self.assertRaises(ValueError):
+            word_frequency.top_words("x", n=0)
+        with self.assertRaises(ValueError):
+            word_frequency.word_frequencies("x", min_length=0)
 
 if __name__ == "__main__":
     unittest.main()

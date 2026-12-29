@@ -14,7 +14,7 @@ A growing collection of small, focused utilities I build and use while learning 
 | Security | `tools/security/` | Password Generator, Hash Checker, Password Strength Checker, UUID Generator |
 | Files | `tools/files/` | File Organizer, Duplicate Finder, Bulk Rename, Folder Size Reporter, Extension Stats, Text Search, Log Summarizer |
 | Documentation | `tools/docs/` | Markdown TOC, Word Counter, Markdown Link Checker, Text Diff, HTML to Text, Markdown Table Formatter |
-| Text | `tools/text/` | Case Converter, Slugify, Sort Lines |
+| Text | `tools/text/` | Case Converter, Slugify, Sort Lines, Word Frequency |
 | Examples | `tools/examples/` | Hello example |
 
 ---
@@ -422,6 +422,17 @@ python3 tools/text/sort-lines/sort_lines.py names.txt --counts
 
 Details: [tools/text/sort-lines/README.md](tools/text/sort-lines/README.md)
 
+### Word Frequency — `tools/text/word-frequency/`
+
+Count word frequencies in a file or stdin, most frequent first, with alphabetical tie-breaking. `--min-length` filters out short words and `--json` prints the top list as an object.
+
+```bash
+python3 tools/text/word-frequency/word_frequency.py notes.txt --top 20
+```
+
+Details: [tools/text/word-frequency/README.md](tools/text/word-frequency/README.md)
+
+
 ---
 
 ## Examples
@@ -500,6 +511,7 @@ dev-toolkit/
 |   |   |-- slugify/
 |   |   |-- sort-lines/
 |   |   `-- case-converter/
+|-- word-frequency/
 |   `-- examples/        # small starter examples
 |       `-- hello.py
 |-- tests/               # tests for every tool
