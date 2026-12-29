@@ -61,6 +61,8 @@ cron_explainer = load_module("cron_explainer", ROOT / "tools" / "data" / "cron-e
 
 toml_to_json = load_module("toml_to_json", ROOT / "tools/data/toml-to-json/toml_to_json.py")
 
+bytes_converter = load_module("bytes_converter", ROOT / "tools/data/bytes-converter/bytes_converter.py")
+
 
 class JsonPrettyTest(unittest.TestCase):
     def test_pretty_prints_with_indent(self):
@@ -775,6 +777,29 @@ class TomlToJsonTest(unittest.TestCase):
         self.assertEqual(json.loads(out)["day"], "2026-12-29")
         with self.assertRaises(ValueError):
             toml_to_json.toml_to_data("not = [valid")
+
+
+class BytesConverterTest(unittest.TestCase):
+    def test_format_binary(self):
+        self.assertEqual(bytes_converter.format_bytes(0), "0 B")
+        self.assertEqual(bytes_converter.format_bytes(512), "512 B")
+        self.assertEqual(bytes_converter.format_bytes(1536), "1.5 KiB")
+        self.assertEqual(bytes_converter.format_bytes(1048576), "1 MiB")
+        self.assertEqual(bytes_converter.format_bytes(1073741824), "1 GiB")
+
+    def test_format_decimal_and_parse(self):
+        self.assertEqual(bytes_converter.format_bytes(2000000, binary=False), "2 MB")
+        self.assertEqual(bytes_converter.parse_bytes("1.5 KiB"), 1536)
+        self.assertEqual(bytes_converter.parse_bytes("2MB"), 2000000)
+        self.assertEqual(bytes_converter.parse_bytes("1024"), 1024)
+        self.assertEqual(bytes_converter.parse_bytes(2048), 2048)
+
+    def test_invalid_raises(self):
+        for bad in ["", "abc", "1 XB", "-5 KiB", "1.5.2 KiB"]:
+            with self.assertRaises(ValueError, msg=bad):
+                bytes_converter.parse_bytes(bad)
+        with self.assertRaises(ValueError):
+            bytes_converter.format_bytes(-1)
 
 if __name__ == "__main__":
     unittest.main()
