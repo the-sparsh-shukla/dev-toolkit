@@ -69,6 +69,8 @@ roman_numerals = load_module("roman_numerals", ROOT / "tools/data/roman-numerals
 
 word_frequency = load_module("word_frequency", ROOT / "tools/text/word-frequency/word_frequency.py")
 
+tree_printer = load_module("tree_printer", ROOT / "tools/files/tree-printer/tree_printer.py")
+
 
 class JsonPrettyTest(unittest.TestCase):
     def test_pretty_prints_with_indent(self):
@@ -876,6 +878,40 @@ class WordFrequencyTest(unittest.TestCase):
             word_frequency.top_words("x", n=0)
         with self.assertRaises(ValueError):
             word_frequency.word_frequencies("x", min_length=0)
+
+
+class TreePrinterTest(unittest.TestCase):
+    def _make_tree(self, base):
+        (base / "b.txt").write_text("b")
+        (base / "a_dir").mkdir()
+        (base / "a_dir" / "inner.txt").write_text("i")
+        (base / "a_dir" / "deep").mkdir()
+        (base / "a_dir" / "deep" / "too_deep.txt").write_text("x")
+        (base / ".secret").write_text("s")
+
+    def test_tree_order_and_hidden(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            self._make_tree(base)
+            lines = tree_printer.tree_lines(base)
+            self.assertEqual(lines[0], base.name)
+            self.assertTrue(lines[1].endswith("a_dir/"))
+            self.assertTrue(lines[-1].endswith("b.txt"))
+            self.assertFalse(any(".secret" in line for line in lines))
+            with_hidden = tree_printer.tree_lines(base, include_hidden=True)
+            self.assertTrue(any(".secret" in line for line in with_hidden))
+
+    def test_max_depth_and_validation(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            self._make_tree(base)
+            shallow = tree_printer.tree_lines(base, max_depth=2)
+            self.assertFalse(any("too_deep" in line for line in shallow))
+            self.assertTrue(any("inner.txt" in line for line in shallow))
+            with self.assertRaises(ValueError):
+                tree_printer.tree_lines(base, max_depth=0)
+            with self.assertRaises(ValueError):
+                tree_printer.tree_lines(base / "b.txt")
 
 if __name__ == "__main__":
     unittest.main()
