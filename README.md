@@ -10,7 +10,7 @@ A growing collection of small, focused utilities I build and use while learning 
 
 | Category | Folder | Tools |
 | --- | --- | --- |
-| Data | `tools/data/` | JSON Pretty, CSV to JSON, Base64 Tool, JSON Diff, JSON to CSV, Color Converter, Number Base Converter, JWT Decoder, Timestamp Converter, Semver Tool, Subnet Calculator, URL Codec, Cron Explainer, TOML to JSON, Bytes Converter, Duration Tool, Roman Numerals |
+| Data | `tools/data/` | JSON Pretty, CSV to JSON, Base64 Tool, JSON Diff, JSON to CSV, Color Converter, Number Base Converter, JWT Decoder, Timestamp Converter, Semver Tool, Subnet Calculator, URL Codec, Cron Explainer, TOML to JSON, Bytes Converter, Duration Tool, Roman Numerals, IPv6 Tool |
 | Security | `tools/security/` | Password Generator, Hash Checker, Password Strength Checker, UUID Generator |
 | Files | `tools/files/` | File Organizer, Duplicate Finder, Bulk Rename, Folder Size Reporter, Extension Stats, Text Search, Log Summarizer, Tree Printer, Empty Finder, Checksum Manifest, Archive Lister |
 | Documentation | `tools/docs/` | Markdown TOC, Word Counter, Markdown Link Checker, Text Diff, HTML to Text, Markdown Table Formatter |
@@ -201,6 +201,18 @@ python3 tools/data/roman-numerals/roman_numerals.py MMXXVI
 ```
 
 Details: [tools/data/roman-numerals/README.md](tools/data/roman-numerals/README.md)
+
+
+### IPv6 Tool — `tools/data/ipv6-tool/`
+
+Expand an IPv6 address to all eight groups, compress it back to the canonical `::` form, or summarise it (loopback, link-local, private, multicast, reserved, global). Invalid input is rejected, not repaired.
+
+```bash
+python3 tools/data/ipv6-tool/ipv6_tool.py ::1 --mode expand
+python3 tools/data/ipv6-tool/ipv6_tool.py 2001:db8::1
+```
+
+Details: [tools/data/ipv6-tool/README.md](tools/data/ipv6-tool/README.md)
 
 
 ---
@@ -532,6 +544,7 @@ dev-toolkit/
 |-- bytes-converter/
 |-- duration-tool/
 |-- roman-numerals/
+|-- ipv6-tool/
 |   |-- security/        # password and access helpers
 |   |   |-- hash-checker/
 |   |   |-- password-generator/
