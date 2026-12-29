@@ -926,7 +926,7 @@ class EmptyFinderTest(unittest.TestCase):
             (base / "nested").mkdir()
             (base / "nested" / "also_empty.log").write_text("")
             (base / "dotonly").mkdir()
-            (base / "dotonly" / ".keep").write_text("")
+            (base / "dotonly" / ".keep").write_text("keep")
             result = empty_finder.find_empty(base)
             self.assertEqual(result["files"], ["empty.txt", "nested/also_empty.log"])
             self.assertEqual(result["dirs"], ["blank"])
