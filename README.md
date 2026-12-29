@@ -13,7 +13,7 @@ A growing collection of small, focused utilities I build and use while learning 
 | Data | `tools/data/` | JSON Pretty, CSV to JSON, Base64 Tool, JSON Diff, JSON to CSV, Color Converter, Number Base Converter, JWT Decoder, Timestamp Converter, Semver Tool, Subnet Calculator, URL Codec, Cron Explainer, TOML to JSON, Bytes Converter, Duration Tool, Roman Numerals, IPv6 Tool |
 | Security | `tools/security/` | Password Generator, Hash Checker, Password Strength Checker, UUID Generator |
 | Files | `tools/files/` | File Organizer, Duplicate Finder, Bulk Rename, Folder Size Reporter, Extension Stats, Text Search, Log Summarizer, Tree Printer, Empty Finder, Checksum Manifest, Archive Lister |
-| Documentation | `tools/docs/` | Markdown TOC, Word Counter, Markdown Link Checker, Text Diff, HTML to Text, Markdown Table Formatter |
+| Documentation | `tools/docs/` | Markdown TOC, Word Counter, Markdown Link Checker, Text Diff, HTML to Text, Markdown Table Formatter, JSON to Markdown Table |
 | Text | `tools/text/` | Case Converter, Slugify, Sort Lines, Word Frequency |
 | Examples | `tools/examples/` | Hello example |
 
@@ -444,6 +444,17 @@ python3 tools/docs/markdown-table-formatter/markdown_table_formatter.py people.c
 
 Details: [tools/docs/markdown-table-formatter/README.md](tools/docs/markdown-table-formatter/README.md)
 
+### JSON to Markdown Table — `tools/docs/json-to-markdown-table/`
+
+Turn a JSON array of objects into a Markdown table. Columns are the union of keys in first-seen order (or your `--columns` list), missing/null values stay blank, nested values print as compact JSON, and pipes/newlines in text are escaped.
+
+```bash
+python3 tools/docs/json-to-markdown-table/json_to_markdown_table.py people.json
+```
+
+Details: [tools/docs/json-to-markdown-table/README.md](tools/docs/json-to-markdown-table/README.md)
+
+
 ---
 
 ## Text tools
@@ -569,6 +580,7 @@ dev-toolkit/
 |   |   |-- html-to-text/
 |   |   |-- markdown-table-formatter/
 |   |   `-- word-counter/
+|-- json-to-markdown-table/
 |   |-- text/            # text utilities
 |   |   |-- slugify/
 |   |   |-- sort-lines/

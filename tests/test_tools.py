@@ -79,6 +79,8 @@ archive_lister = load_module("archive_lister", ROOT / "tools/files/archive-liste
 
 ipv6_tool = load_module("ipv6_tool", ROOT / "tools/data/ipv6-tool/ipv6_tool.py")
 
+json_to_markdown_table = load_module("json_to_markdown_table", ROOT / "tools/docs/json-to-markdown-table/json_to_markdown_table.py")
+
 
 class JsonPrettyTest(unittest.TestCase):
     def test_pretty_prints_with_indent(self):
@@ -1043,6 +1045,35 @@ class Ipv6ToolTest(unittest.TestCase):
         for bad in ("", "1.2.3.4", ":::1", "gggg::1", "12345::1"):
             with self.assertRaises(ValueError, msg=bad):
                 ipv6_tool.expand_ipv6(bad)
+
+
+class JsonToMarkdownTableTest(unittest.TestCase):
+    def test_basic_table(self):
+        out = json_to_markdown_table.json_to_markdown_table([{"name": "Asha", "age": 20}, {"name": "Ravi", "age": 21}])
+        self.assertEqual(out.splitlines(), [
+            "| name | age |",
+            "| --- | --- |",
+            "| Asha | 20 |",
+            "| Ravi | 21 |",
+        ])
+
+    def test_missing_keys_nulls_nested_and_single_object(self):
+        out = json_to_markdown_table.json_to_markdown_table({"a": 1, "b": None, "c": {"x": 2}})
+        self.assertIn("| 1 |  | {\"x\":2} |", out)
+        out2 = json_to_markdown_table.json_to_markdown_table([{"a": 1}, {"b": 2}])
+        self.assertIn("| a | b |", out2.splitlines()[0])
+        self.assertIn("|  | 2 |", out2)
+
+    def test_escaping_and_explicit_columns(self):
+        out = json_to_markdown_table.json_to_markdown_table([{"note": "a|b\nc", "ok": True}], columns=["ok", "note"])
+        self.assertTrue(out.splitlines()[0].startswith("| ok | note |"))
+        self.assertIn("a\\|b c", out)
+        self.assertIn("true", out)
+
+    def test_invalid_raises(self):
+        for bad in (42, "text", [1, 2], [], {}):
+            with self.assertRaises(ValueError, msg=repr(bad)):
+                json_to_markdown_table.json_to_markdown_table(bad)
 
 if __name__ == "__main__":
     unittest.main()
