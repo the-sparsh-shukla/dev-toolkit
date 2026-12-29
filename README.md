@@ -10,7 +10,7 @@ A growing collection of small, focused utilities I build and use while learning 
 
 | Category | Folder | Tools |
 | --- | --- | --- |
-| Data | `tools/data/` | JSON Pretty, CSV to JSON, Base64 Tool, JSON Diff, JSON to CSV, Color Converter, Number Base Converter, JWT Decoder, Timestamp Converter, Semver Tool, Subnet Calculator, URL Codec, Cron Explainer |
+| Data | `tools/data/` | JSON Pretty, CSV to JSON, Base64 Tool, JSON Diff, JSON to CSV, Color Converter, Number Base Converter, JWT Decoder, Timestamp Converter, Semver Tool, Subnet Calculator, URL Codec, Cron Explainer, TOML to JSON |
 | Security | `tools/security/` | Password Generator, Hash Checker, Password Strength Checker, UUID Generator |
 | Files | `tools/files/` | File Organizer, Duplicate Finder, Bulk Rename, Folder Size Reporter, Extension Stats, Text Search, Log Summarizer |
 | Documentation | `tools/docs/` | Markdown TOC, Word Counter, Markdown Link Checker, Text Diff, HTML to Text, Markdown Table Formatter |
@@ -155,6 +155,17 @@ python3 tools/data/cron-explainer/cron_explainer.py "0 9 * * MON-FRI"
 ```
 
 Details: [tools/data/cron-explainer/README.md](tools/data/cron-explainer/README.md)
+
+### TOML to JSON — `tools/data/toml-to-json/`
+
+Convert a TOML config file into JSON, from a file or stdin. TOML dates and times are written out as ISO 8601 strings.
+
+```bash
+python3 tools/data/toml-to-json/toml_to_json.py pyproject.toml --sort-keys
+```
+
+Details: [tools/data/toml-to-json/README.md](tools/data/toml-to-json/README.md)
+
 
 ---
 
@@ -425,6 +436,7 @@ dev-toolkit/
 |   |   |-- url-codec/
 |   |   `-- cron-explainer/
 |   |   `-- json-pretty/
+|-- toml-to-json/
 |   |-- security/        # password and access helpers
 |   |   |-- hash-checker/
 |   |   |-- password-generator/
