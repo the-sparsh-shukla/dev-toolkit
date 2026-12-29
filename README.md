@@ -10,7 +10,7 @@ A growing collection of small, focused utilities I build and use while learning 
 
 | Category | Folder | Tools |
 | --- | --- | --- |
-| Data | `tools/data/` | JSON Pretty, CSV to JSON, Base64 Tool, JSON Diff, JSON to CSV, Color Converter, Number Base Converter, JWT Decoder, Timestamp Converter, Semver Tool, Subnet Calculator, URL Codec, Cron Explainer, TOML to JSON, Bytes Converter, Duration Tool, Roman Numerals, IPv6 Tool |
+| Data | `tools/data/` | JSON Pretty, CSV to JSON, Base64 Tool, JSON Diff, JSON to CSV, Color Converter, Number Base Converter, JWT Decoder, Timestamp Converter, Semver Tool, Subnet Calculator, URL Codec, Cron Explainer, TOML to JSON, Bytes Converter, Duration Tool, Roman Numerals, IPv6 Tool, Unit Converter |
 | Security | `tools/security/` | Password Generator, Hash Checker, Password Strength Checker, UUID Generator, Caesar Cipher |
 | Files | `tools/files/` | File Organizer, Duplicate Finder, Bulk Rename, Folder Size Reporter, Extension Stats, Text Search, Log Summarizer, Tree Printer, Empty Finder, Checksum Manifest, Archive Lister |
 | Documentation | `tools/docs/` | Markdown TOC, Word Counter, Markdown Link Checker, Text Diff, HTML to Text, Markdown Table Formatter, JSON to Markdown Table |
@@ -213,6 +213,18 @@ python3 tools/data/ipv6-tool/ipv6_tool.py 2001:db8::1
 ```
 
 Details: [tools/data/ipv6-tool/README.md](tools/data/ipv6-tool/README.md)
+
+
+### Unit Converter — `tools/data/unit-converter/`
+
+Convert length, mass, volume and temperature with exact factors. Temperature handles the offset between scales (100 °C = 212 °F), and mixing categories like km → kg is an error.
+
+```bash
+python3 tools/data/unit-converter/unit_converter.py 26.2 mi km
+python3 tools/data/unit-converter/unit_converter.py 100 c f
+```
+
+Details: [tools/data/unit-converter/README.md](tools/data/unit-converter/README.md)
 
 
 ---
@@ -567,6 +579,7 @@ dev-toolkit/
 |-- duration-tool/
 |-- roman-numerals/
 |-- ipv6-tool/
+|-- unit-converter/
 |   |-- security/        # password and access helpers
 |   |   |-- hash-checker/
 |   |   |-- password-generator/
