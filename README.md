@@ -12,7 +12,7 @@ A growing collection of small, focused utilities I build and use while learning 
 | --- | --- | --- |
 | Data | `tools/data/` | JSON Pretty, CSV to JSON, Base64 Tool, JSON Diff, JSON to CSV, Color Converter, Number Base Converter, JWT Decoder, Timestamp Converter, Semver Tool, Subnet Calculator, URL Codec, Cron Explainer, TOML to JSON, Bytes Converter, Duration Tool, Roman Numerals |
 | Security | `tools/security/` | Password Generator, Hash Checker, Password Strength Checker, UUID Generator |
-| Files | `tools/files/` | File Organizer, Duplicate Finder, Bulk Rename, Folder Size Reporter, Extension Stats, Text Search, Log Summarizer, Tree Printer |
+| Files | `tools/files/` | File Organizer, Duplicate Finder, Bulk Rename, Folder Size Reporter, Extension Stats, Text Search, Log Summarizer, Tree Printer, Empty Finder |
 | Documentation | `tools/docs/` | Markdown TOC, Word Counter, Markdown Link Checker, Text Diff, HTML to Text, Markdown Table Formatter |
 | Text | `tools/text/` | Case Converter, Slugify, Sort Lines, Word Frequency |
 | Examples | `tools/examples/` | Hello example |
@@ -333,6 +333,17 @@ python3 tools/files/tree-printer/tree_printer.py . --max-depth 3
 Details: [tools/files/tree-printer/README.md](tools/files/tree-printer/README.md)
 
 
+### Empty Finder — `tools/files/empty-finder/`
+
+Find zero-byte files and completely empty folders under a directory, relative to the scan root. A folder holding only a dotfile is not treated as empty, and `--files-only` / `--dirs-only` narrow the report.
+
+```bash
+python3 tools/files/empty-finder/empty_finder.py downloads/
+```
+
+Details: [tools/files/empty-finder/README.md](tools/files/empty-finder/README.md)
+
+
 ---
 
 ## Documentation tools
@@ -512,6 +523,7 @@ dev-toolkit/
 |   |   |-- log-summarizer/
 |   |   `-- file-organizer/
 |-- tree-printer/
+|-- empty-finder/
 |   |-- docs/            # documentation helpers
 |   |   |-- markdown-link-checker/
 |   |   |-- markdown-toc/
