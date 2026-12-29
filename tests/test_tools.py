@@ -63,6 +63,8 @@ toml_to_json = load_module("toml_to_json", ROOT / "tools/data/toml-to-json/toml_
 
 bytes_converter = load_module("bytes_converter", ROOT / "tools/data/bytes-converter/bytes_converter.py")
 
+duration_tool = load_module("duration_tool", ROOT / "tools/data/duration-tool/duration_tool.py")
+
 
 class JsonPrettyTest(unittest.TestCase):
     def test_pretty_prints_with_indent(self):
@@ -800,6 +802,33 @@ class BytesConverterTest(unittest.TestCase):
                 bytes_converter.parse_bytes(bad)
         with self.assertRaises(ValueError):
             bytes_converter.format_bytes(-1)
+
+
+class DurationToolTest(unittest.TestCase):
+    def test_parse_units(self):
+        self.assertEqual(duration_tool.parse_duration("1h30m15s"), 5415)
+        self.assertEqual(duration_tool.parse_duration("90m"), 5400)
+        self.assertEqual(duration_tool.parse_duration("1.5h"), 5400)
+        self.assertEqual(duration_tool.parse_duration("2d"), 172800)
+        self.assertEqual(duration_tool.parse_duration("3600"), 3600)
+        self.assertEqual(duration_tool.parse_duration(45), 45)
+
+    def test_parse_colon(self):
+        self.assertEqual(duration_tool.parse_duration("01:30:00"), 5400)
+        self.assertEqual(duration_tool.parse_duration("30:15"), 1815)
+
+    def test_format_and_round_trip(self):
+        self.assertEqual(duration_tool.format_duration(0), "0s")
+        self.assertEqual(duration_tool.format_duration(5415), "1h 30m 15s")
+        self.assertEqual(duration_tool.format_duration(90061), "1d 1h 1m 1s")
+        self.assertEqual(duration_tool.parse_duration(duration_tool.format_duration(90061)), 90061)
+
+    def test_invalid_raises(self):
+        for bad in ["", "abc", "1x", "1:99", "0:99:00", "1h30"]:
+            with self.assertRaises(ValueError, msg=bad):
+                duration_tool.parse_duration(bad)
+        with self.assertRaises(ValueError):
+            duration_tool.format_duration(-5)
 
 if __name__ == "__main__":
     unittest.main()
