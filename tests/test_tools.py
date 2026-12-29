@@ -65,6 +65,8 @@ bytes_converter = load_module("bytes_converter", ROOT / "tools/data/bytes-conver
 
 duration_tool = load_module("duration_tool", ROOT / "tools/data/duration-tool/duration_tool.py")
 
+roman_numerals = load_module("roman_numerals", ROOT / "tools/data/roman-numerals/roman_numerals.py")
+
 
 class JsonPrettyTest(unittest.TestCase):
     def test_pretty_prints_with_indent(self):
@@ -829,6 +831,29 @@ class DurationToolTest(unittest.TestCase):
                 duration_tool.parse_duration(bad)
         with self.assertRaises(ValueError):
             duration_tool.format_duration(-5)
+
+
+class RomanNumeralsTest(unittest.TestCase):
+    def test_to_roman(self):
+        self.assertEqual(roman_numerals.to_roman(1), "I")
+        self.assertEqual(roman_numerals.to_roman(4), "IV")
+        self.assertEqual(roman_numerals.to_roman(58), "LVIII")
+        self.assertEqual(roman_numerals.to_roman(2026), "MMXXVI")
+        self.assertEqual(roman_numerals.to_roman(3999), "MMMCMXCIX")
+
+    def test_from_roman_and_round_trip(self):
+        self.assertEqual(roman_numerals.from_roman("MCMXCIV"), 1994)
+        self.assertEqual(roman_numerals.from_roman("mmxxvi"), 2026)
+        for n in (3, 9, 40, 90, 400, 900, 1444, 3888):
+            self.assertEqual(roman_numerals.from_roman(roman_numerals.to_roman(n)), n)
+
+    def test_invalid_raises(self):
+        for bad in (0, 4000, -3, 2.5, "12", None, True):
+            with self.assertRaises(ValueError, msg=repr(bad)):
+                roman_numerals.to_roman(bad)
+        for bad in ("", "IIII", "IC", "VX", "MMMM", "hello", "IIV"):
+            with self.assertRaises(ValueError, msg=bad):
+                roman_numerals.from_roman(bad)
 
 if __name__ == "__main__":
     unittest.main()

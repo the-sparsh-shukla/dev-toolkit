@@ -10,7 +10,7 @@ A growing collection of small, focused utilities I build and use while learning 
 
 | Category | Folder | Tools |
 | --- | --- | --- |
-| Data | `tools/data/` | JSON Pretty, CSV to JSON, Base64 Tool, JSON Diff, JSON to CSV, Color Converter, Number Base Converter, JWT Decoder, Timestamp Converter, Semver Tool, Subnet Calculator, URL Codec, Cron Explainer, TOML to JSON, Bytes Converter, Duration Tool |
+| Data | `tools/data/` | JSON Pretty, CSV to JSON, Base64 Tool, JSON Diff, JSON to CSV, Color Converter, Number Base Converter, JWT Decoder, Timestamp Converter, Semver Tool, Subnet Calculator, URL Codec, Cron Explainer, TOML to JSON, Bytes Converter, Duration Tool, Roman Numerals |
 | Security | `tools/security/` | Password Generator, Hash Checker, Password Strength Checker, UUID Generator |
 | Files | `tools/files/` | File Organizer, Duplicate Finder, Bulk Rename, Folder Size Reporter, Extension Stats, Text Search, Log Summarizer |
 | Documentation | `tools/docs/` | Markdown TOC, Word Counter, Markdown Link Checker, Text Diff, HTML to Text, Markdown Table Formatter |
@@ -189,6 +189,18 @@ python3 tools/data/duration-tool/duration_tool.py 90061 --format
 ```
 
 Details: [tools/data/duration-tool/README.md](tools/data/duration-tool/README.md)
+
+
+### Roman Numerals — `tools/data/roman-numerals/`
+
+Convert between integers (1–3999) and Roman numerals both ways. Parsing only accepts canonical spellings, so `IIII` or `IC` are errors rather than guesses.
+
+```bash
+python3 tools/data/roman-numerals/roman_numerals.py 2026
+python3 tools/data/roman-numerals/roman_numerals.py MMXXVI
+```
+
+Details: [tools/data/roman-numerals/README.md](tools/data/roman-numerals/README.md)
 
 
 ---
@@ -463,6 +475,7 @@ dev-toolkit/
 |-- toml-to-json/
 |-- bytes-converter/
 |-- duration-tool/
+|-- roman-numerals/
 |   |-- security/        # password and access helpers
 |   |   |-- hash-checker/
 |   |   |-- password-generator/
