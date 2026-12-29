@@ -12,7 +12,7 @@ A growing collection of small, focused utilities I build and use while learning 
 | --- | --- | --- |
 | Data | `tools/data/` | JSON Pretty, CSV to JSON, Base64 Tool, JSON Diff, JSON to CSV, Color Converter, Number Base Converter, JWT Decoder, Timestamp Converter, Semver Tool, Subnet Calculator, URL Codec, Cron Explainer, TOML to JSON, Bytes Converter, Duration Tool, Roman Numerals |
 | Security | `tools/security/` | Password Generator, Hash Checker, Password Strength Checker, UUID Generator |
-| Files | `tools/files/` | File Organizer, Duplicate Finder, Bulk Rename, Folder Size Reporter, Extension Stats, Text Search, Log Summarizer, Tree Printer, Empty Finder |
+| Files | `tools/files/` | File Organizer, Duplicate Finder, Bulk Rename, Folder Size Reporter, Extension Stats, Text Search, Log Summarizer, Tree Printer, Empty Finder, Checksum Manifest |
 | Documentation | `tools/docs/` | Markdown TOC, Word Counter, Markdown Link Checker, Text Diff, HTML to Text, Markdown Table Formatter |
 | Text | `tools/text/` | Case Converter, Slugify, Sort Lines, Word Frequency |
 | Examples | `tools/examples/` | Hello example |
@@ -344,6 +344,18 @@ python3 tools/files/empty-finder/empty_finder.py downloads/
 Details: [tools/files/empty-finder/README.md](tools/files/empty-finder/README.md)
 
 
+### Checksum Manifest — `tools/files/checksum-manifest/`
+
+Create a SHA-256 manifest for a folder (`<hash>  <relative path>` lines) and verify the folder against it later, with ok / changed / missing reported per file and a non-zero exit when anything differs.
+
+```bash
+python3 tools/files/checksum-manifest/checksum_manifest.py create downloads/ -o downloads.sha256
+python3 tools/files/checksum-manifest/checksum_manifest.py verify downloads/ downloads.sha256
+```
+
+Details: [tools/files/checksum-manifest/README.md](tools/files/checksum-manifest/README.md)
+
+
 ---
 
 ## Documentation tools
@@ -524,6 +536,7 @@ dev-toolkit/
 |   |   `-- file-organizer/
 |-- tree-printer/
 |-- empty-finder/
+|-- checksum-manifest/
 |   |-- docs/            # documentation helpers
 |   |   |-- markdown-link-checker/
 |   |   |-- markdown-toc/
