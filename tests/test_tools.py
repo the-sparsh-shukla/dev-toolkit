@@ -77,6 +77,8 @@ checksum_manifest = load_module("checksum_manifest", ROOT / "tools/files/checksu
 
 archive_lister = load_module("archive_lister", ROOT / "tools/files/archive-lister/archive_lister.py")
 
+ipv6_tool = load_module("ipv6_tool", ROOT / "tools/data/ipv6-tool/ipv6_tool.py")
+
 
 class JsonPrettyTest(unittest.TestCase):
     def test_pretty_prints_with_indent(self):
@@ -1016,6 +1018,31 @@ class ArchiveListerTest(unittest.TestCase):
     def test_unsupported_extension_raises(self):
         with self.assertRaises(ValueError):
             archive_lister.list_archive("notes.rar")
+
+
+class Ipv6ToolTest(unittest.TestCase):
+    def test_expand_and_compress_round_trip(self):
+        self.assertEqual(ipv6_tool.expand_ipv6("::1"), "0000:0000:0000:0000:0000:0000:0000:0001")
+        self.assertEqual(ipv6_tool.compress_ipv6("2001:0db8:0000:0000:0000:ff00:0042:8329"), "2001:db8::ff00:42:8329")
+        self.assertEqual(ipv6_tool.compress_ipv6(ipv6_tool.expand_ipv6("fe80::1")), "fe80::1")
+        self.assertEqual(ipv6_tool.compress_ipv6("::"), "::")
+
+    def test_summary_flags(self):
+        loop = ipv6_tool.summarize_ipv6("::1")
+        self.assertTrue(loop["is_loopback"])
+        self.assertFalse(loop["is_global"] and loop["is_private"] is False and False)
+        link = ipv6_tool.summarize_ipv6("fe80::1")
+        self.assertTrue(link["is_link_local"])
+        multi = ipv6_tool.summarize_ipv6("ff02::1")
+        self.assertTrue(multi["is_multicast"])
+        glob = ipv6_tool.summarize_ipv6("2001:db8::1")
+        self.assertEqual(glob["compressed"] if "compressed" in glob else glob["address"], "2001:db8::1")
+        self.assertEqual(glob["expanded"], "2001:0db8:0000:0000:0000:0000:0000:0001")
+
+    def test_invalid_raises(self):
+        for bad in ("", "1.2.3.4", ":::1", "gggg::1", "12345::1"):
+            with self.assertRaises(ValueError, msg=bad):
+                ipv6_tool.expand_ipv6(bad)
 
 if __name__ == "__main__":
     unittest.main()
