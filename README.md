@@ -10,7 +10,7 @@ A growing collection of small, focused utilities I build and use while learning 
 
 | Category | Folder | Tools |
 | --- | --- | --- |
-| Data | `tools/data/` | JSON Pretty, CSV to JSON, Base64 Tool, JSON Diff, JSON to CSV, Color Converter, Number Base Converter, JWT Decoder, Timestamp Converter, Semver Tool, Subnet Calculator, URL Codec, Cron Explainer, TOML to JSON |
+| Data | `tools/data/` | JSON Pretty, CSV to JSON, Base64 Tool, JSON Diff, JSON to CSV, Color Converter, Number Base Converter, JWT Decoder, Timestamp Converter, Semver Tool, Subnet Calculator, URL Codec, Cron Explainer, TOML to JSON, Bytes Converter |
 | Security | `tools/security/` | Password Generator, Hash Checker, Password Strength Checker, UUID Generator |
 | Files | `tools/files/` | File Organizer, Duplicate Finder, Bulk Rename, Folder Size Reporter, Extension Stats, Text Search, Log Summarizer |
 | Documentation | `tools/docs/` | Markdown TOC, Word Counter, Markdown Link Checker, Text Diff, HTML to Text, Markdown Table Formatter |
@@ -165,6 +165,18 @@ python3 tools/data/toml-to-json/toml_to_json.py pyproject.toml --sort-keys
 ```
 
 Details: [tools/data/toml-to-json/README.md](tools/data/toml-to-json/README.md)
+
+
+### Bytes Converter — `tools/data/bytes-converter/`
+
+Format a byte count readably (`1536` → `1.5 KiB`), or parse a size like `1.5KiB` / `2MB` back into bytes. Binary units are powers of 1024, decimal units powers of 1000, and `--decimal` switches the formatting.
+
+```bash
+python3 tools/data/bytes-converter/bytes_converter.py 1048576
+python3 tools/data/bytes-converter/bytes_converter.py "1.5 KiB" --parse
+```
+
+Details: [tools/data/bytes-converter/README.md](tools/data/bytes-converter/README.md)
 
 
 ---
@@ -437,6 +449,7 @@ dev-toolkit/
 |   |   `-- cron-explainer/
 |   |   `-- json-pretty/
 |-- toml-to-json/
+|-- bytes-converter/
 |   |-- security/        # password and access helpers
 |   |   |-- hash-checker/
 |   |   |-- password-generator/
